@@ -31,4 +31,9 @@
 
     <!-- Mood -->
     <string name="mood_title">Mood</string>
+
+    <!-- Gallery -->
+    <string name="gallery_empty_title">Nothing here yet…</string>
+    <string name="gallery_empty_body">Add some photos!</string>
+    <string name="gallery_cd_photo">Photo attached to an entry</string>
 </resources>

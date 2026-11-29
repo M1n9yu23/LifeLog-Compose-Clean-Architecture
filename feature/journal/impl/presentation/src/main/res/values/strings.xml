@@ -31,4 +31,9 @@
 
     <!-- Mood -->
     <string name="mood_title">기분</string>
+
+    <!-- Gallery -->
+    <string name="gallery_empty_title">텅 비었네요…</string>
+    <string name="gallery_empty_body">사진을 채워보세요!</string>
+    <string name="gallery_cd_photo">기록에 첨부한 사진</string>
 </resources>
