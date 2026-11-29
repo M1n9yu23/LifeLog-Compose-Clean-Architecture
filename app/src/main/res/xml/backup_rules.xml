@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Journal entries are restored from the cloud after signing in, so the local database (which
+    also holds the sync watermark) is never backed up: a restored watermark without its rows would
+    make the next incremental sync skip everything. The reminder flag is excluded because the alarm
+    it describes is not restored with it.
+-->
+<full-backup-content>
+    <exclude domain="database" path="journal.db" />
+    <exclude domain="database" path="journal.db-shm" />
+    <exclude domain="database" path="journal.db-wal" />
+    <exclude domain="file" path="datastore/reminder.preferences_pb" />
+</full-backup-content>

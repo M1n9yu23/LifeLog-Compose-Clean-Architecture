@@ -29,6 +29,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "LifeLog"
 
+include(":app")
 include(":core:domain")
 include(":core:designsystem")
 include(":core:presentation")

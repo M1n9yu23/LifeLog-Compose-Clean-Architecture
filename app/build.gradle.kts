@@ -1,0 +1,26 @@
+plugins {
+    alias(libs.plugins.convention.android.application.compose)
+    alias(libs.plugins.convention.hilt)
+    alias(libs.plugins.google.services)
+}
+
+android {
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf("en", "ko")
+    }
+}
+
+dependencies {
+    implementation(project(":core:domain"))
+    implementation(project(":core:presentation"))
+    implementation(project(":core:designsystem"))
+
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.timber)
+}
