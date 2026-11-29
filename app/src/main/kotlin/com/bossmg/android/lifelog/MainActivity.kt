@@ -20,7 +20,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.bossmg.android.lifelog.core.designsystem.component.LifeLogScaffold
 import com.bossmg.android.lifelog.core.designsystem.theme.LifeLogTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -33,7 +32,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContent {
             LifeLogTheme {
-                LifeLogScaffold { }
+                LifeLogApp()
             }
         }
     }

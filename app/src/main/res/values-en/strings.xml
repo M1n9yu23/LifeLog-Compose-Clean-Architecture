@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LifeLog</string>
+
+    <!-- Bottom navigation -->
+    <string name="destination_home">Home</string>
+    <string name="destination_calendar">Calendar</string>
+    <string name="destination_mood">Mood</string>
+    <string name="destination_gallery">Photos</string>
 </resources>
