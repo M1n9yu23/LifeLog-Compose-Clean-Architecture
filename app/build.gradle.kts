@@ -17,7 +17,6 @@ android {
         applicationId = "com.bossmg.android.lifelog"
         versionCode = 1
         versionName = "1.0"
-        resourceConfigurations += listOf("en", "ko")
 
         val props = Properties()
         rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(props::load)
@@ -26,6 +25,7 @@ android {
 
     androidResources {
         generateLocaleConfig = true
+        localeFilters += listOf("en", "ko")
     }
 
     buildTypes {
@@ -56,6 +56,7 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.hilt.work)
     ksp(libs.androidx.hilt.compiler)
 }

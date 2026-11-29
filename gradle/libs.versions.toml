@@ -1,44 +1,44 @@
 [versions]
-agp = "8.13.0"
-kotlin = "2.2.21"
-coreKtx = "1.17.0"
+agp = "9.5.3"
+kotlin = "2.4.21"
+coreKtx = "1.19.1"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
-lifecycleRuntimeKtx = "2.10.0"
-activityCompose = "1.12.1"
-composeBom = "2025.12.00"
+lifecycleRuntimeKtx = "2.11.1"
+activityCompose = "1.13.0"
+composeBom = "2026.11.01"
 mockitoCore = "5.20.0"
 mockitoKt = "6.1.0"
 robolectric = "4.16"
 rules = "1.7.0"
 espressoIdlingResource = "3.7.0"
-camerax = "1.5.2"
+camerax = "1.7.0"
 accompanist = "0.37.3"
-navigationCompose = "2.9.6"
-lifecycleViewmodelCompose = "2.10.0"
-hiltVersion = "2.57.2"
-hiltCoreVersion = "2.57.2"
-hiltNavigationCompose = "1.3.0"
-ksp = "2.2.20-2.0.3"
-roomVersion = "2.8.4"
-coilVersion = "2.7.0"
-jetbrainsKotlinJvm = "2.2.21"
-coroutineCoreVersion = "1.10.2"
-appcompat = "1.7.1"
-workRuntimeKtx = "2.11.0"
+navigationCompose = "2.10.2"
+lifecycleViewmodelCompose = "2.11.1"
+hiltVersion = "2.60.1"
+hiltCoreVersion = "2.60.1"
+hiltNavigationCompose = "1.4.0"
+ksp = "2.3.14"
+roomVersion = "2.8.5"
+coilVersion = "3.6.3"
+jetbrainsKotlinJvm = "2.4.21"
+coroutineCoreVersion = "1.11.0"
+appcompat = "1.8.0"
+workRuntimeKtx = "2.12.0"
 materialIconsExtended = "1.7.8"
 runner = "1.7.0"
-kotlinxCoroutinesTest = "1.10.2"
+kotlinxCoroutinesTest = "1.11.0"
 kotlinxImmutable = "0.4.0"
 mockkVersion = "1.14.7"
-spotlessVersion = "8.4.0"
-datastoreVersion = "1.2.1"
+spotlessVersion = "8.12.0"
+datastoreVersion = "1.3.0"
 hanfts = "2.0.0"
-firebaseBom = "34.12.0"
-credentialsVersion = "1.3.0"
-googleidVersion = "1.1.1"
-coreSplashscreen = "1.0.1"
+firebaseBom = "35.2.0"
+credentialsVersion = "1.6.0"
+googleidVersion = "1.2.1"
+coreSplashscreen = "1.2.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -75,7 +75,7 @@ androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", vers
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "roomVersion" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "roomVersion" }
 androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "roomVersion" }
-coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coilVersion" }
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coilVersion" }
 hilt-core = { group = "com.google.dagger", name = "hilt-core", version.ref = "hiltCoreVersion" }
 coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutineCoreVersion" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -114,7 +114,7 @@ android-library = { id = "com.android.library", version.ref = "agp" }
 jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jetbrainsKotlinJvm" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotlessVersion" }
-google-services = { id = "com.google.gms.google-services", version = "4.4.4" }
+google-services = { id = "com.google.gms.google-services", version = "4.6.0" }
 
 # Custom Plugins
 bossmg-android-application = { id = "bossmg.android.application", version = "unspecified" }
