@@ -29,6 +29,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "LifeLog"
 
+include(":core:domain")
+
 include(":legacy:app")
 include(":legacy:auth")
 include(":legacy:core:common")

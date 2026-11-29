@@ -45,6 +45,7 @@ googleId = "1.2.1"
 googleServices = "4.6.0"
 hanfts = "2.0.0"
 hilt = "2.60.1"
+javaxInject = "1"
 timber = "5.0.1"
 
 # Testing
@@ -115,6 +116,7 @@ hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt"
 hilt-android-testing = { module = "com.google.dagger:hilt-android-testing", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 hilt-core = { module = "com.google.dagger:hilt-core", version.ref = "hilt" }
+javax-inject = { module = "javax.inject:javax.inject", version.ref = "javaxInject" }
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 
 # Testing
