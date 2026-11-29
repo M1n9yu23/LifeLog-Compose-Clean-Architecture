@@ -28,4 +28,7 @@
     <string name="home_cd_settings">설정</string>
     <string name="home_empty_title">텅 비었네요…</string>
     <string name="home_empty_body">먼저 기록해볼까요?</string>
+
+    <!-- Mood -->
+    <string name="mood_title">기분</string>
 </resources>
