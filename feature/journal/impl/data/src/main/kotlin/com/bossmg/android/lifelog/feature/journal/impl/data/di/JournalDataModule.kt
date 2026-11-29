@@ -15,10 +15,12 @@
  */
 package com.bossmg.android.lifelog.feature.journal.impl.data.di
 
+import com.bossmg.android.lifelog.feature.journal.api.JournalCommands
 import com.bossmg.android.lifelog.feature.journal.impl.data.ContentResolverImageUriAccess
 import com.bossmg.android.lifelog.feature.journal.impl.data.HanFtsJournalSearchIndex
 import com.bossmg.android.lifelog.feature.journal.impl.data.ImageUriAccess
 import com.bossmg.android.lifelog.feature.journal.impl.data.JournalSearchIndex
+import com.bossmg.android.lifelog.feature.journal.impl.data.JournalSyncEngine
 import com.bossmg.android.lifelog.feature.journal.impl.data.datasource.FirestoreJournalDataSource
 import com.bossmg.android.lifelog.feature.journal.impl.data.datasource.RemoteJournalDataSource
 import com.bossmg.android.lifelog.feature.journal.impl.data.repository.OfflineFirstJournalEntryRepository
@@ -40,6 +42,9 @@ internal abstract class JournalDataModule {
 
     @Binds
     abstract fun imageUriAccess(impl: ContentResolverImageUriAccess): ImageUriAccess
+
+    @Binds
+    abstract fun journalCommands(impl: JournalSyncEngine): JournalCommands
 
     @Binds
     abstract fun remoteJournalDataSource(impl: FirestoreJournalDataSource): RemoteJournalDataSource
