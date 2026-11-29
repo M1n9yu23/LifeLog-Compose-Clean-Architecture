@@ -17,6 +17,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":feature:auth:api"))
     implementation(project(":feature:auth:impl:data"))
+    implementation(project(":feature:journal:api"))
     implementation(project(":feature:reminder:api"))
     implementation(project(":feature:reminder:impl:data"))
 
