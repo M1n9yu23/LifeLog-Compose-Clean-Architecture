@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_notification_title">Have a great day!</string>
+    <string name="reminder_notification_text">Wishing you a day full of small achievements</string>
+    <string name="reminder_channel_name">Morning Alarm</string>
+    <string name="reminder_channel_description">Daily morning notifications at 8 AM</string>
+</resources>

@@ -15,6 +15,8 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:presentation"))
     implementation(project(":core:designsystem"))
+    implementation(project(":feature:reminder:api"))
+    implementation(project(":feature:reminder:impl:data"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.splashscreen)
