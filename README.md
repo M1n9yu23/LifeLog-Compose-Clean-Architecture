@@ -213,7 +213,7 @@ LifeLog App은 모든 레이어에 대한 테스트를 수행하며, Mock 라이
 ## License
 
 ```
-Copyright 2025 Gyugle
+Copyright 2025 MinGyu
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
