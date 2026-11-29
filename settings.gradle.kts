@@ -38,6 +38,7 @@ include(":feature:auth:impl:data")
 include(":feature:journal:api")
 include(":feature:journal:impl:domain")
 include(":feature:journal:impl:data")
+include(":feature:journal:impl:presentation")
 include(":feature:reminder:api")
 include(":feature:reminder:impl:data")
 

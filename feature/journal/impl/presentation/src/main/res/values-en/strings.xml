@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mood labels, in picker order -->
+    <string name="mood_label_memo">Memo</string>
+    <string name="mood_label_joy">Joy</string>
+    <string name="mood_label_happy">Happy</string>
+    <string name="mood_label_excited">Excited</string>
+    <string name="mood_label_love">Love</string>
+    <string name="mood_label_proud">Proud</string>
+    <string name="mood_label_okay">Okay</string>
+    <string name="mood_label_worried">Worried</string>
+    <string name="mood_label_tired">Tired</string>
+    <string name="mood_label_sad">Sad</string>
+    <string name="mood_label_angry">Angry</string>
+    <string name="mood_label_anxious">Anxious</string>
+    <string name="mood_label_disappointed">Disappointed</string>
+    <string name="mood_label_exhausted">Exhausted</string>
+
+    <!-- Month calendar, shared by the calendar tab and the editor's date dialog -->
+    <string name="calendar_cd_previous_month">Previous month</string>
+    <string name="calendar_cd_next_month">Next month</string>
+</resources>
