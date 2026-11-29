@@ -13,20 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import org.gradle.api.JavaVersion
+package com.bossmg.android.lifelog.convention
+
 import org.gradle.api.Project
-import org.gradle.api.plugins.JavaPluginExtension
-import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.withType
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
-internal fun Project.configureKotlinJvm() {
-    extensions.configure<JavaPluginExtension> {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
-
+/**
+ * Java and Kotlin must agree on the JVM target, so this is always paired with compileOptions.
+ *
+ * The Kotlin module name is derived from the project path: several modules share a simple name
+ * (`api`, `data`, `domain`, `presentation`), and identical names would produce clashing
+ * `META-INF/<name>.kotlin_module` entries when the app packages them together.
+ */
+internal fun Project.configureKotlin() {
+    val uniqueModuleName = path.removePrefix(":").replace(":", "-")
     tasks.withType<KotlinCompile>().configureEach {
-        compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+            moduleName.set(uniqueModuleName)
+        }
     }
 }

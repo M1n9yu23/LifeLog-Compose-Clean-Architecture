@@ -1,6 +1,6 @@
 plugins {
-    alias(libs.plugins.bossmg.jvm.library)
-    alias(libs.plugins.bossmg.jvm.hilt)
+    alias(libs.plugins.convention.jvm.library)
+    alias(libs.plugins.convention.hilt)
 }
 
 dependencies {

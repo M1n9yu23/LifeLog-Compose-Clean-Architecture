@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.bossmg.android.feature)
+    alias(libs.plugins.convention.android.library.compose)
 }
 
 android {

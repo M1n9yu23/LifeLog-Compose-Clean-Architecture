@@ -1,6 +1,5 @@
 plugins {
-    alias(libs.plugins.bossmg.android.library)
-    alias(libs.plugins.bossmg.android.hilt)
+    alias(libs.plugins.convention.android.library)
 }
 
 android {
@@ -8,13 +7,11 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:data"))
     implementation(project(":core:domain"))
-    implementation(project(":notifications"))
 
-    implementation(libs.bundles.room)
-    implementation(libs.androidx.runner)
+    implementation(libs.androidx.test.runner)
     implementation(libs.hilt.android.testing)
+    implementation(libs.junit4)
     implementation(libs.mockk)
     implementation(libs.kotlinx.coroutines.test)
 }

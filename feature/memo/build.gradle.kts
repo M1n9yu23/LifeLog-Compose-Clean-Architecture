@@ -1,7 +1,6 @@
 plugins {
-    alias(libs.plugins.bossmg.android.feature)
-    alias(libs.plugins.bossmg.android.hilt)
-    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.convention.android.library.compose)
+    alias(libs.plugins.convention.hilt)
 }
 
 android {
@@ -11,8 +10,19 @@ android {
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:designsystem"))
-    testImplementation(project(":core:testing"))
-
-    implementation(libs.bundles.androidx.camera)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.kotlinx.serialization.core)
+    implementation(libs.androidx.camera.core)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.compose)
+    implementation(libs.accompanist.permissions)
     implementation(libs.coil.compose)
+
+    testImplementation(project(":core:testing"))
+    testImplementation(libs.junit4)
+    testRuntimeOnly(libs.junit.vintage.engine)
 }

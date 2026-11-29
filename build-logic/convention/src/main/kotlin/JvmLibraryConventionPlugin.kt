@@ -13,22 +13,32 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import com.bossmg.android.lifelog.convention.configureKotlin
+import com.bossmg.android.lifelog.convention.configureUnitTests
+import com.bossmg.android.lifelog.convention.libs
+import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 
+/** For modules that touch no Android API: core:domain, every feature api and impl:domain. */
 class JvmLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            with(pluginManager) {
-                apply("java-library")
-                apply("org.jetbrains.kotlin.jvm")
-            }
+            pluginManager.apply("org.jetbrains.kotlin.jvm")
+            pluginManager.apply("org.jetbrains.kotlin.plugin.serialization")
 
-            configureKotlinJvm()
+            extensions.configure<JavaPluginExtension> {
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
+            }
+            configureKotlin()
+            configureUnitTests()
 
             dependencies {
-                add("testImplementation", versionCatalog.findBundle("unit.test").get())
+                "implementation"(libs.findLibrary("kotlinx-coroutines-core").get())
             }
         }
     }

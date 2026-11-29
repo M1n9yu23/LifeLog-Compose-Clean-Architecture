@@ -1,29 +1,15 @@
 plugins {
-    alias(libs.plugins.bossmg.android.library)
-    alias(libs.plugins.bossmg.android.hilt)
-    alias(libs.plugins.bossmg.android.room)
+    alias(libs.plugins.convention.android.library)
+    alias(libs.plugins.convention.hilt)
+    alias(libs.plugins.convention.room)
 }
 
 android {
     namespace = "com.bossmg.android.data"
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-            )
-        }
-    }
-
     sourceSets {
-        getByName("androidTest").assets.srcDirs("$projectDir/schemas")
+        getByName("androidTest").assets.directories += "$projectDir/schemas"
     }
-}
-
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
@@ -32,11 +18,10 @@ dependencies {
     implementation(libs.hanfts)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.appcompat)
-    testImplementation(libs.junit)
-    testImplementation(libs.kotlinx.coroutines.test)
 
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.runner)
+    testImplementation(libs.junit4)
+    testRuntimeOnly(libs.junit.vintage.engine)
+
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.room.testing)
 }

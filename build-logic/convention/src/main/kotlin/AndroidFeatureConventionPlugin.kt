@@ -13,29 +13,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import com.android.build.api.dsl.LibraryExtension
+import com.bossmg.android.lifelog.convention.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 
+/**
+ * For feature:<name>:impl:presentation.
+ *
+ * The app uses Navigation 2: a feature contributes its destinations through a NavGraphBuilder
+ * extension, so navigation-compose is part of the module's public signature and is exposed as `api`.
+ */
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            pluginManager.apply {
-                apply("bossmg.android.library")
-                apply("org.jetbrains.kotlin.plugin.compose")
-            }
-
-            extensions.configure<LibraryExtension> {
-                configureAndroidCompose(this)
-            }
+            pluginManager.apply(AndroidLibraryComposeConventionPlugin::class.java)
+            pluginManager.apply(HiltConventionPlugin::class.java)
 
             dependencies {
-                add("implementation", versionCatalog.findBundle("compose.navigation").get())
-                add("implementation", versionCatalog.findBundle("compose.viewmodel").get())
-                add("testImplementation", versionCatalog.findBundle("unit.test").get())
-                add("androidTestImplementation", versionCatalog.findBundle("android.test").get())
+                "implementation"(project(":core:presentation"))
+                "implementation"(project(":core:designsystem"))
+                "api"(libs.findLibrary("androidx-navigation-compose").get())
+
+                "implementation"(libs.findLibrary("androidx-hilt-lifecycle-viewmodel-compose").get())
+                "implementation"(libs.findLibrary("androidx-lifecycle-viewmodel-compose").get())
+                "implementation"(libs.findLibrary("androidx-lifecycle-runtime-compose").get())
             }
         }
     }

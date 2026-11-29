@@ -1,6 +1,6 @@
 plugins {
-    alias(libs.plugins.bossmg.android.library)
-    alias(libs.plugins.bossmg.android.hilt)
+    alias(libs.plugins.convention.android.library)
+    alias(libs.plugins.convention.hilt)
 }
 
 android {
@@ -8,8 +8,7 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.appcompat)
-
-    testImplementation(libs.junit)
 }
