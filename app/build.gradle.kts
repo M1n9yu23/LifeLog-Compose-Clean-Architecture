@@ -18,6 +18,7 @@ dependencies {
     implementation(project(":feature:auth:api"))
     implementation(project(":feature:auth:impl:data"))
     implementation(project(":feature:journal:api"))
+    implementation(project(":feature:journal:impl:data"))
     implementation(project(":feature:reminder:api"))
     implementation(project(":feature:reminder:impl:data"))
 
