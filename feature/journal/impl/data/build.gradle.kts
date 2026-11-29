@@ -16,9 +16,13 @@ dependencies {
     implementation(libs.hanfts)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.hilt.work)
+    ksp(libs.androidx.hilt.compiler)
 
     testImplementation(testFixtures(project(":feature:auth:api")))
 
     androidTestImplementation(libs.assertk)
     androidTestImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.androidx.work.testing)
 }

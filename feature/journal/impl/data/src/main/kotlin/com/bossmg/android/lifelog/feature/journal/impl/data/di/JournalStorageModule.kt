@@ -17,6 +17,7 @@ package com.bossmg.android.lifelog.feature.journal.impl.data.di
 
 import android.content.Context
 import androidx.room.Room
+import androidx.work.WorkManager
 import com.bossmg.android.lifelog.feature.journal.impl.data.JournalDatabase
 import com.bossmg.android.lifelog.feature.journal.impl.data.dao.JournalEntryDao
 import com.bossmg.android.lifelog.feature.journal.impl.data.dao.SyncStateDao
@@ -55,4 +56,10 @@ internal object JournalStorageModule {
     /** Unscoped: Firebase already keeps one instance per app. */
     @Provides
     fun firebaseFirestore(): FirebaseFirestore = Firebase.firestore
+
+    /** Unscoped: WorkManager keeps one instance per process, configured by the Application. */
+    @Provides
+    fun workManager(
+        @ApplicationContext context: Context,
+    ): WorkManager = WorkManager.getInstance(context)
 }

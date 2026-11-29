@@ -16,11 +16,22 @@
 package com.bossmg.android.lifelog
 
 import android.app.Application
+import androidx.hilt.work.HiltWorkerFactory
+import androidx.work.Configuration
 import dagger.hilt.android.HiltAndroidApp
 import timber.log.Timber
+import javax.inject.Inject
 
 @HiltAndroidApp
-class LifeLogApplication : Application() {
+class LifeLogApplication :
+    Application(),
+    Configuration.Provider {
+    @Inject lateinit var workerFactory: HiltWorkerFactory
+
+    /** Read by WorkManager when it is first used; the default initializer is removed in the manifest. */
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
+
     override fun onCreate() {
         super.onCreate()
         // Nothing is logged in release builds: no tree is planted there.
