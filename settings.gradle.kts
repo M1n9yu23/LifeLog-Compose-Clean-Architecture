@@ -33,6 +33,7 @@ include(":app")
 include(":core:domain")
 include(":core:designsystem")
 include(":core:presentation")
+include(":feature:auth:api")
 include(":feature:reminder:api")
 include(":feature:reminder:impl:data")
 
