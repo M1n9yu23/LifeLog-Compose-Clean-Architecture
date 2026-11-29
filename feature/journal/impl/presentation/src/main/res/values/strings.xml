@@ -19,4 +19,13 @@
     <!-- Month calendar, shared by the calendar tab and the editor's date dialog -->
     <string name="calendar_cd_previous_month">이전 달</string>
     <string name="calendar_cd_next_month">다음 달</string>
+
+    <!-- Home -->
+    <string name="home_search_placeholder">내 일기 검색</string>
+    <string name="home_search_hint">검색어를 입력하세요</string>
+    <string name="home_search_empty">\'%s\' 검색 결과가 없습니다</string>
+    <string name="home_cd_close_search">검색 닫기</string>
+    <string name="home_cd_settings">설정</string>
+    <string name="home_empty_title">텅 비었네요…</string>
+    <string name="home_empty_body">먼저 기록해볼까요?</string>
 </resources>

@@ -19,4 +19,13 @@
     <!-- Month calendar, shared by the calendar tab and the editor's date dialog -->
     <string name="calendar_cd_previous_month">Previous month</string>
     <string name="calendar_cd_next_month">Next month</string>
+
+    <!-- Home -->
+    <string name="home_search_placeholder">Search my diary</string>
+    <string name="home_search_hint">Enter a keyword</string>
+    <string name="home_search_empty">No results for \'%s\'</string>
+    <string name="home_cd_close_search">Close search</string>
+    <string name="home_cd_settings">Settings</string>
+    <string name="home_empty_title">Nothing here yet…</string>
+    <string name="home_empty_body">Start writing your first entry!</string>
 </resources>
