@@ -4,20 +4,15 @@ plugins {
 }
 
 android {
-    namespace = "com.bossmg.android.photo"
+    namespace = "com.bossmg.android.settings"
 }
 
 dependencies {
-    implementation(project(":core:domain"))
-    implementation(project(":core:designsystem"))
+    implementation(project(":legacy:core:domain"))
+    implementation(project(":legacy:core:designsystem"))
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.kotlinx.serialization.core)
-    implementation(libs.coil.compose)
-
-    testImplementation(project(":core:testing"))
-    testImplementation(libs.junit4)
-    testRuntimeOnly(libs.junit.vintage.engine)
 }

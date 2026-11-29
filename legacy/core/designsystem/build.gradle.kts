@@ -7,7 +7,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:domain"))
+    implementation(project(":legacy:core:domain"))
 
     implementation(libs.coil.compose)
     implementation(libs.androidx.compose.material.icons.extended)

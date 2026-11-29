@@ -13,8 +13,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
-    implementation(project(":core:domain"))
+    implementation(project(":legacy:core:common"))
+    implementation(project(":legacy:core:domain"))
     implementation(libs.hanfts)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.appcompat)

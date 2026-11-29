@@ -8,10 +8,10 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
-    implementation(project(":core:domain"))
-    implementation(project(":core:data"))
-    implementation(project(":auth"))
+    implementation(project(":legacy:core:common"))
+    implementation(project(":legacy:core:domain"))
+    implementation(project(":legacy:core:data"))
+    implementation(project(":legacy:auth"))
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)
     implementation(libs.kotlinx.coroutines.play.services)

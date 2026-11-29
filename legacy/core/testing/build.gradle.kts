@@ -7,7 +7,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:domain"))
+    implementation(project(":legacy:core:domain"))
 
     implementation(libs.androidx.test.runner)
     implementation(libs.hilt.android.testing)
