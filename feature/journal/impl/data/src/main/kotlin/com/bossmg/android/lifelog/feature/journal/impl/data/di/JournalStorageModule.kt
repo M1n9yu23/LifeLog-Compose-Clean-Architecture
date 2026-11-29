@@ -20,6 +20,9 @@ import androidx.room.Room
 import com.bossmg.android.lifelog.feature.journal.impl.data.JournalDatabase
 import com.bossmg.android.lifelog.feature.journal.impl.data.dao.JournalEntryDao
 import com.bossmg.android.lifelog.feature.journal.impl.data.dao.SyncStateDao
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.firestore
 import com.gyugle.hanfts.SearchEngine
 import dagger.Module
 import dagger.Provides
@@ -48,4 +51,8 @@ internal object JournalStorageModule {
     @Provides
     @Singleton
     fun searchEngine(): SearchEngine = SearchEngine()
+
+    /** Unscoped: Firebase already keeps one instance per app. */
+    @Provides
+    fun firebaseFirestore(): FirebaseFirestore = Firebase.firestore
 }

@@ -44,13 +44,13 @@ internal val Mood.storageKey: String
 private val moodsByStorageKey: Map<String, Mood> = Mood.entries.associateBy { it.storageKey }
 
 /**
- * The mood a stored value names. Older app versions stored an emoji before the key ("😊 기쁨"),
- * so the part after the last space is tried too; anything unknown reads as [Mood.MEMO] rather
- * than dropping the entry.
+ * The mood a stored value names, or `null` when it names none. Older app versions stored an emoji
+ * before the key ("😊 기쁨"), so the part after the last space is tried too.
  */
-internal fun String.toMood(): Mood {
+internal fun String.toMoodOrNull(): Mood? {
     val value = trim()
-    return moodsByStorageKey[value]
-        ?: moodsByStorageKey[value.substringAfterLast(' ')]
-        ?: Mood.MEMO
+    return moodsByStorageKey[value] ?: moodsByStorageKey[value.substringAfterLast(' ')]
 }
+
+/** The mood a stored value names (see [toMoodOrNull]); anything unknown reads as [Mood.MEMO] rather than dropping the entry. */
+internal fun String.toMood(): Mood = toMoodOrNull() ?: Mood.MEMO

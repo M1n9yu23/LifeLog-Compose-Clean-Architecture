@@ -8,6 +8,9 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":feature:journal:impl:domain"))
 
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.firestore)
+    implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.hanfts)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)

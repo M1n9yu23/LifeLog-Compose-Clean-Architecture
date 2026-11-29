@@ -17,6 +17,7 @@ package com.bossmg.android.lifelog.feature.journal.impl.data.mapper
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import assertk.assertions.isNull
 import com.bossmg.android.lifelog.feature.journal.impl.domain.model.Mood
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -103,5 +104,15 @@ class MoodMapperTest {
     @Test
     fun toMood_emptyValue_readsAsMemo() {
         assertThat("".toMood()).isEqualTo(Mood.MEMO)
+    }
+
+    @Test
+    fun toMoodOrNull_emojiPrefixedValue_readsTheMood() {
+        assertThat("😊 기쁨".toMoodOrNull()).isEqualTo(Mood.JOY)
+    }
+
+    @Test
+    fun toMoodOrNull_unknownValue_isNull() {
+        assertThat("JOY".toMoodOrNull()).isNull()
     }
 }
