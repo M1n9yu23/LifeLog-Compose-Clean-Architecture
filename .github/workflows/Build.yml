@@ -26,14 +26,10 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # Both the new app and the legacy app apply the google-services plugin until the cut-over.
       - name: Create google-services.json
         env:
           GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          for dir in app legacy/app; do
-            if [ -d "$dir" ]; then echo "$GOOGLE_SERVICES" > "$dir/google-services.json"; fi
-          done
+        run: echo "$GOOGLE_SERVICES" > app/google-services.json
 
       - name: Check Code Formatting
         run: ./gradlew spotlessCheck --stacktrace
