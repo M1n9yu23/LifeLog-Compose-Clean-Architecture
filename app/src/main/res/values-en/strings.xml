@@ -9,5 +9,5 @@
     <string name="destination_gallery">Photos</string>
 
     <!-- New entry button -->
-    <string name="cd_new_entry">Write a new entry</string>
+    <string name="cd_new_entry">New entry</string>
 </resources>
