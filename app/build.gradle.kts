@@ -23,6 +23,7 @@ dependencies {
     implementation(project(":feature:journal:impl:presentation"))
     implementation(project(":feature:reminder:api"))
     implementation(project(":feature:reminder:impl:data"))
+    implementation(project(":feature:settings:api"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.splashscreen)
