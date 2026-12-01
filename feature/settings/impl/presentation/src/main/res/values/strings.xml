@@ -1,50 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_title">설정</string>
-    <string name="settings_cd_back">뒤로 가기</string>
+    <string name="settings_cd_back">뒤로</string>
     <string name="settings_cancel">취소</string>
 
     <!-- Theme -->
     <string name="settings_theme_section">테마</string>
-    <string name="settings_theme_system">시스템 기본값</string>
+    <string name="settings_theme_system">시스템 설정</string>
     <string name="settings_theme_light">라이트</string>
     <string name="settings_theme_dark">다크</string>
 
     <!-- Language -->
     <string name="settings_language_section">언어</string>
-    <string name="settings_language_system">시스템 기본값</string>
+    <string name="settings_language_system">시스템 설정</string>
     <string name="settings_language_korean">한국어</string>
     <string name="settings_language_english">English</string>
 
     <!-- Account and sync -->
     <string name="settings_account_section">계정</string>
-    <string name="settings_account_description">로그인하면 기록이 클라우드에 백업되고 다른 기기와 동기화돼요.</string>
+    <string name="settings_account_description">로그인하면 기록을 클라우드에 백업하고 다른 기기와 동기화해요.</string>
     <string name="settings_sign_in_with_google">Google로 로그인</string>
     <string name="settings_sign_out">로그아웃</string>
     <string name="settings_sync_now">지금 동기화</string>
     <string name="settings_syncing">동기화 중…</string>
-    <string name="settings_sign_out_confirm_message">로그아웃하면 이 기기의 기록을 먼저 클라우드에 올린 뒤 이 기기에서 지워요. 이 기기에 저장된 사진과의 연결도 해제돼요. 계속할까요?</string>
+    <string name="settings_sign_out_confirm_title">로그아웃할까요?</string>
+    <string name="settings_sign_out_confirm_message">이 기기의 기록을 클라우드에 올린 다음 이 기기에서 지워요. 이 기기에 있는 사진과 기록의 연결도 끊겨요.</string>
 
     <!-- Daily reminder -->
     <string name="settings_reminder_section">알림</string>
     <string name="settings_reminder_title">매일 기록 알림</string>
-    <string name="settings_reminder_description">매일 아침 오늘의 기록을 남기도록 알려 드려요.</string>
-    <string name="settings_reminder_blocked">알림이 꺼져 있어요. 시스템 설정에서 알림을 허용하면 매일 기록 알림을 받을 수 있어요.</string>
+    <string name="settings_reminder_description">매일 아침 8시에 기록할 시간을 알려 드려요.</string>
+    <string name="settings_reminder_blocked">알림 권한이 꺼져 있어요. 알림을 받으려면 설정에서 권한을 켜 주세요.</string>
     <string name="settings_open_settings">설정 열기</string>
-    <string name="settings_notification_rationale_title">알림 허용</string>
-    <string name="settings_notification_rationale_message">매일 기록 알림을 보내려면 알림 권한이 필요해요. 다시 요청할까요?</string>
-    <string name="settings_notification_rationale_confirm">다시 요청</string>
+    <string name="settings_notification_rationale_title">알림 권한</string>
+    <string name="settings_notification_rationale_message">매일 기록 알림을 보내려면 알림 권한이 필요해요.</string>
+    <string name="settings_notification_rationale_confirm">허용</string>
 
     <!-- Messages -->
-    <string name="settings_message_signed_in">로그인했어요.</string>
-    <string name="settings_message_signed_out">로그아웃했어요.</string>
-    <string name="settings_message_synced">동기화를 마쳤어요.</string>
-    <string name="settings_error_no_google_account">이 기기에 로그인할 Google 계정이 없어요. 계정을 추가한 뒤 다시 시도해 주세요.</string>
+    <string name="settings_message_signed_in">로그인했어요</string>
+    <string name="settings_message_signed_out">로그아웃했어요</string>
+    <string name="settings_message_synced">동기화했어요</string>
+    <string name="settings_error_no_google_account">이 기기에 Google 계정이 없어요. 기기 설정에서 계정을 추가한 뒤 다시 시도해 주세요.</string>
     <string name="settings_error_sign_in_failed">로그인하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
-    <string name="settings_error_sign_in_invalid_credential">이 계정으로는 로그인할 수 없어요.</string>
+    <string name="settings_error_sign_in_invalid_credential">이 계정으로는 로그인할 수 없어요. 다른 계정으로 시도해 주세요.</string>
     <string name="settings_error_sign_in_too_many_requests">로그인 시도가 너무 많아요. 잠시 후 다시 시도해 주세요.</string>
-    <string name="settings_error_restore_failed">로그인했지만 기록을 불러오지 못했어요. 잠시 후 자동으로 다시 동기화해요.</string>
-    <string name="settings_error_sign_out_upload_failed">기록을 클라우드에 올리지 못해 로그아웃을 취소했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.</string>
-    <string name="settings_error_sign_out_upload_timed_out">기록을 올리는 데 시간이 너무 오래 걸려 로그아웃을 취소했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="settings_error_restore_failed">로그인했지만 기록을 불러오지 못했어요. 나중에 자동으로 다시 동기화해요.</string>
+    <string name="settings_error_sign_out_upload_failed">기록을 올리지 못해서 로그아웃하지 않았어요. 인터넷 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="settings_error_sign_out_upload_timed_out">기록을 올리는 데 너무 오래 걸려서 로그아웃하지 않았어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="settings_error_sign_out_clear_failed">로그아웃했지만 이 기기의 기록을 지우지 못했어요.</string>
 </resources>

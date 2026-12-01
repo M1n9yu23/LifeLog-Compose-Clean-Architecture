@@ -193,7 +193,7 @@ internal fun SettingsScreen(
 
     if (state.isSignOutConfirmVisible) {
         ConfirmDialog(
-            title = stringResource(R.string.settings_sign_out),
+            title = stringResource(R.string.settings_sign_out_confirm_title),
             message = stringResource(R.string.settings_sign_out_confirm_message),
             confirmText = stringResource(R.string.settings_sign_out),
             dismissText = stringResource(R.string.settings_cancel),
