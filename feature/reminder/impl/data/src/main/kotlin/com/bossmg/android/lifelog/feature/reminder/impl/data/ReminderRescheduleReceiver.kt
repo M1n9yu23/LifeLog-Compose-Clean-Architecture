@@ -53,10 +53,13 @@ class ReminderRescheduleReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
         applicationScope.launch {
             try {
-                if (preferences.isEnabled.first() && notifier.canPostNotifications()) {
-                    scheduler.scheduleNext()
-                    Timber.i("Daily reminder rescheduled after %s", action)
-                }
+                val rearmed =
+                    rearmReminderIfEnabled(
+                        canPostNotifications = notifier::canPostNotifications,
+                        isEnabled = { preferences.isEnabled.first() },
+                        scheduleNext = scheduler::scheduleNext,
+                    )
+                if (rearmed) Timber.i("Daily reminder rescheduled after %s", action)
             } finally {
                 pendingResult.finish()
             }

@@ -31,6 +31,10 @@
             <meta-data
                 android:name="com.bossmg.android.lifelog.feature.reminder.impl.data.ReminderChannelInitializer"
                 android:value="androidx.startup" />
+            <!-- A force stop clears the alarm; the next app start sets it again. -->
+            <meta-data
+                android:name="com.bossmg.android.lifelog.feature.reminder.impl.data.ReminderRearmInitializer"
+                android:value="androidx.startup" />
         </provider>
     </application>
 
