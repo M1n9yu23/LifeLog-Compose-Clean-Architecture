@@ -7,4 +7,7 @@
     <string name="destination_calendar">Calendar</string>
     <string name="destination_mood">Mood</string>
     <string name="destination_gallery">Photos</string>
+
+    <!-- New entry button -->
+    <string name="cd_new_entry">Write a new entry</string>
 </resources>

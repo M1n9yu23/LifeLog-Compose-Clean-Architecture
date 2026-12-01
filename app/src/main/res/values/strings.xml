@@ -7,4 +7,7 @@
     <string name="destination_calendar">캘린더</string>
     <string name="destination_mood">기분</string>
     <string name="destination_gallery">사진</string>
+
+    <!-- New entry button -->
+    <string name="cd_new_entry">새 기록 작성</string>
 </resources>

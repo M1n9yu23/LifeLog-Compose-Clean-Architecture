@@ -17,6 +17,7 @@ package com.bossmg.android.lifelog
 
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -33,11 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.bossmg.android.lifelog.core.designsystem.icon.LifeLogIcons
 import kotlinx.coroutines.launch
 
 /**
- * The app's frame: the bottom navigation bar on top-level screens and one snackbar host that
- * every screen shares, so a message outlives the screen that raised it. This scaffold pads for
+ * The app's frame: the bottom navigation bar and the new-entry button on top-level screens,
+ * and one snackbar host that every screen shares, so a message outlives the screen that raised it. This scaffold pads for
  * the system bars, so a screen that needs its own scaffold uses the zero-inset `LifeLogScaffold`.
  */
 @Composable
@@ -57,6 +59,13 @@ fun LifeLogApp(appState: LifeLogAppState = rememberLifeLogAppState()) {
                     currentDestination = currentTopLevelDestination,
                     onDestinationClick = appState::navigateToTopLevelDestination,
                 )
+            }
+        },
+        floatingActionButton = {
+            if (currentTopLevelDestination != null) {
+                FloatingActionButton(onClick = { appState.navigateToEditor(entryId = null) }) {
+                    Icon(imageVector = LifeLogIcons.Add, contentDescription = stringResource(R.string.cd_new_entry))
+                }
             }
         },
     ) { innerPadding ->
