@@ -219,11 +219,10 @@ internal class EditorViewModel @AssistedInject constructor(
                 _state.update { it.copy(userMessage = null) }
             }
 
-            // Handled by the Root.
             EditorAction.OnBackClick,
             EditorAction.OnAddPhotoClick,
             -> {
-                Unit
+                // Handled by the Root.
             }
         }
     }

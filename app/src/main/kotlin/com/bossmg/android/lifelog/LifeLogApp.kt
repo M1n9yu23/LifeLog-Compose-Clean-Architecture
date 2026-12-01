@@ -28,9 +28,12 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.launch
 
 /**
  * The app's frame: the bottom navigation bar on top-level screens and one snackbar host that
@@ -40,6 +43,9 @@ import androidx.compose.ui.res.stringResource
 @Composable
 fun LifeLogApp(appState: LifeLogAppState = rememberLifeLogAppState()) {
     val snackbarHostState = remember { SnackbarHostState() }
+    // Messages from closed screens are shown in the app's scope, which outlives them.
+    val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
     val currentTopLevelDestination = appState.currentTopLevelDestination
 
     Scaffold(
@@ -57,6 +63,9 @@ fun LifeLogApp(appState: LifeLogAppState = rememberLifeLogAppState()) {
         LifeLogNavHost(
             appState = appState,
             snackbarHostState = snackbarHostState,
+            onShowMessage = { message ->
+                coroutineScope.launch { snackbarHostState.showSnackbar(message.resolve(context)) }
+            },
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
         )
     }

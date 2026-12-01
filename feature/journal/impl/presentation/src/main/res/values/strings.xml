@@ -68,4 +68,23 @@
     <string name="editor_camera_rationale_confirm">권한 허용</string>
     <string name="editor_camera_settings_message">카메라 권한이 꺼져 있어요. 설정에서 켜면 사진을 찍어 기록에 붙일 수 있어요.</string>
     <string name="editor_camera_open_settings">설정 열기</string>
+
+    <!-- Camera -->
+    <string name="camera_cd_back">뒤로</string>
+    <string name="camera_cd_shutter">사진 찍기</string>
+    <string name="camera_cd_captured_photo">방금 찍은 사진</string>
+    <string name="camera_retake">다시 찍기</string>
+    <string name="camera_use_photo">사용</string>
+    <string name="camera_retry">다시 시도</string>
+    <string name="camera_permission_message">사진을 찍으려면 카메라 권한이 필요해요.</string>
+    <string name="camera_permission_allow">권한 허용</string>
+    <string name="camera_permission_settings_message">카메라 권한이 꺼져 있어요. 설정에서 켜면 사진을 찍을 수 있어요.</string>
+    <string name="camera_open_settings">설정 열기</string>
+    <string name="camera_error_no_camera">이 기기에는 사용할 수 있는 카메라가 없어요.</string>
+    <string name="camera_error_unavailable">카메라를 시작하지 못했어요.</string>
+    <string name="camera_error_in_use">다른 앱이 카메라를 쓰고 있어요. 그 앱을 닫고 다시 시도해 주세요.</string>
+    <string name="camera_error_disabled">기기 정책으로 카메라가 꺼져 있어요.</string>
+    <string name="camera_error_unsupported">이 기기에서 카메라를 시작할 수 없는 설정이에요.</string>
+    <string name="camera_error_capture_failed">사진을 찍지 못했어요. 다시 시도해 주세요.</string>
+    <string name="camera_error_save_failed">사진을 저장하지 못했어요. 저장 공간을 확인해 주세요.</string>
 </resources>

@@ -19,14 +19,21 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
+import com.bossmg.android.lifelog.core.presentation.UiText
 import com.bossmg.android.lifelog.feature.journal.api.HomeRoute
 import com.bossmg.android.lifelog.feature.journal.impl.presentation.journalGraph
 
-/** Every destination of the app, assembled from the features' graphs. */
+/**
+ * Every destination of the app, assembled from the features' graphs.
+ *
+ * @param onShowMessage shows a message on the app's snackbar, even after the screen that raised
+ *   it has closed.
+ */
 @Composable
 fun LifeLogNavHost(
     appState: LifeLogAppState,
     snackbarHostState: SnackbarHostState,
+    onShowMessage: (UiText) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -35,7 +42,9 @@ fun LifeLogNavHost(
         modifier = modifier,
     ) {
         journalGraph(
+            navController = appState.navController,
             snackbarHostState = snackbarHostState,
+            onShowMessage = onShowMessage,
             onEntryClick = appState::navigateToEditor,
         )
     }

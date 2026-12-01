@@ -68,4 +68,23 @@
     <string name="editor_camera_rationale_confirm">Allow</string>
     <string name="editor_camera_settings_message">Camera access is off. Turn it on in Settings to take photos for your entries.</string>
     <string name="editor_camera_open_settings">Open settings</string>
+
+    <!-- Camera -->
+    <string name="camera_cd_back">Back</string>
+    <string name="camera_cd_shutter">Take photo</string>
+    <string name="camera_cd_captured_photo">Photo just taken</string>
+    <string name="camera_retake">Retake</string>
+    <string name="camera_use_photo">Use photo</string>
+    <string name="camera_retry">Try again</string>
+    <string name="camera_permission_message">Allow camera access to take photos.</string>
+    <string name="camera_permission_allow">Allow</string>
+    <string name="camera_permission_settings_message">Camera access is off. Turn it on in Settings to take photos.</string>
+    <string name="camera_open_settings">Open settings</string>
+    <string name="camera_error_no_camera">This device has no camera the app can use.</string>
+    <string name="camera_error_unavailable">The camera could not be started.</string>
+    <string name="camera_error_in_use">Another app is using the camera. Close it and try again.</string>
+    <string name="camera_error_disabled">The camera is turned off by a device policy.</string>
+    <string name="camera_error_unsupported">This device cannot run the camera in this configuration.</string>
+    <string name="camera_error_capture_failed">The photo could not be taken. Please try again.</string>
+    <string name="camera_error_save_failed">The photo could not be saved. Check the available storage.</string>
 </resources>
