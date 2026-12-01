@@ -12,6 +12,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:camera"))
     implementation(project(":core:domain"))
     implementation(project(":core:presentation"))
     implementation(project(":core:designsystem"))
