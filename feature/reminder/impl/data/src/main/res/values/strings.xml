@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="reminder_notification_title">오늘 하루 힘내요!</string>
-    <string name="reminder_notification_text">작은 목표를 달성하는 하루가 되길 응원해요</string>
-    <string name="reminder_channel_name">모닝 알람</string>
-    <string name="reminder_channel_description">매일 오전 8시 아침 알림</string>
+    <string name="reminder_notification_title">오늘 기분은 어때요?</string>
+    <string name="reminder_notification_text">잠깐 시간을 내서 오늘의 기록을 남겨 보세요.</string>
+    <string name="reminder_channel_name">매일 기록 알림</string>
+    <string name="reminder_channel_description">매일 아침 8시에 기록할 시간을 알려 드려요.</string>
 </resources>
