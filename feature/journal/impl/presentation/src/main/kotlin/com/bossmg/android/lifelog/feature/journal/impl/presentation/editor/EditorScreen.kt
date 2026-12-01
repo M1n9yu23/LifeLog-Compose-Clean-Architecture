@@ -20,6 +20,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
@@ -109,6 +111,9 @@ private const val MOOD_COLUMNS = 4
 
 /** The icon of a tile in the mood picker. */
 private val MoodTileIconSize = 24.dp
+
+/** The tone-colored dot before a section title in the mood picker. */
+private val SectionDotSize = 8.dp
 
 /** The editor's ViewModel for [entryId], from the navigation entry's ViewModel store. */
 @Composable
@@ -503,12 +508,7 @@ private fun MoodPicker(
             color = MaterialTheme.colorScheme.onSurface,
         )
         PickerSections.forEach { tone ->
-            Text(
-                text = stringResource(tone.sectionLabelRes),
-                style = MaterialTheme.typography.labelMedium,
-                color = tone.outlineColor,
-                modifier = Modifier.padding(top = LifeLogTheme.spacing.small),
-            )
+            MoodSectionHeader(tone = tone, modifier = Modifier.padding(top = LifeLogTheme.spacing.small))
             Mood.entries.filter { it.tone == tone }.chunked(MOOD_COLUMNS).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(LifeLogTheme.spacing.small)) {
                     row.forEach { mood ->
@@ -523,6 +523,29 @@ private fun MoodPicker(
                 }
             }
         }
+    }
+}
+
+/**
+ * A section title in the picker. The tone's color marks the dot, not the text: as text it is too
+ * faint on the sheet to read.
+ */
+@Composable
+private fun MoodSectionHeader(
+    tone: MoodTone,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(LifeLogTheme.spacing.small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(modifier = Modifier.size(SectionDotSize).background(tone.outlineColor, CircleShape))
+        Text(
+            text = stringResource(tone.sectionLabelRes),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
