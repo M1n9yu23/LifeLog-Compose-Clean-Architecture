@@ -1,0 +1,10 @@
+# Copy the keys you need into local.properties (not committed) in the project root.
+
+# Location of the Android SDK; Android Studio writes this line itself.
+sdk.dir=/path/to/Android/Sdk
+
+# Google sign-in: the OAuth 2.0 "Web client" id of the Firebase project, in the form
+# <number>-<id>.apps.googleusercontent.com. Find it in the Firebase console under
+# Authentication > Sign-in method > Google > Web SDK configuration. Left empty, the app builds
+# and runs, but signing in fails.
+WEB_CLIENT_ID=

@@ -26,6 +26,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.bossmg.android.lifelog.feature.journal.api.EditorRoute
+import com.bossmg.android.lifelog.feature.settings.api.SettingsRoute
 
 @Composable
 fun rememberLifeLogAppState(navController: NavHostController = rememberNavController()): LifeLogAppState =
@@ -70,5 +71,10 @@ class LifeLogAppState(
     /** Opens the editor for [entryId], or for a new entry when it is `null`. */
     fun navigateToEditor(entryId: String?) {
         navController.navigate(EditorRoute(entryId))
+    }
+
+    /** Opens the settings; a second tap while they open does not stack another copy. */
+    fun navigateToSettings() {
+        navController.navigate(SettingsRoute) { launchSingleTop = true }
     }
 }

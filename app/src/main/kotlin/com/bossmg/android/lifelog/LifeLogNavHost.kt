@@ -22,6 +22,7 @@ import androidx.navigation.compose.NavHost
 import com.bossmg.android.lifelog.core.presentation.UiText
 import com.bossmg.android.lifelog.feature.journal.api.HomeRoute
 import com.bossmg.android.lifelog.feature.journal.impl.presentation.journalGraph
+import com.bossmg.android.lifelog.feature.settings.impl.presentation.settingsGraph
 
 /**
  * Every destination of the app, assembled from the features' graphs.
@@ -46,6 +47,11 @@ fun LifeLogNavHost(
             snackbarHostState = snackbarHostState,
             onShowMessage = onShowMessage,
             onEntryClick = appState::navigateToEditor,
+            onSettingsClick = appState::navigateToSettings,
+        )
+        settingsGraph(
+            navController = appState.navController,
+            googleServerClientId = BuildConfig.WEB_CLIENT_ID,
         )
     }
 }
