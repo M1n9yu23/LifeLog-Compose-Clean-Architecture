@@ -15,6 +15,7 @@
  */
 package com.bossmg.android.lifelog.feature.journal.impl.presentation.component
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -48,15 +49,14 @@ import com.bossmg.android.lifelog.feature.journal.impl.domain.model.Mood
 import com.bossmg.android.lifelog.feature.journal.impl.presentation.containerColor
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.time.format.TextStyle
 
 /** The edge of the square photo thumbnail at the end of a card. */
 private val ThumbnailSize = 80.dp
 
 /**
- * One journal entry in a list: the day, the full date, the title, the mood it was written in
- * and the first attached photo. The card is tinted with the mood's tone.
+ * One journal entry in a list: the day and weekday, the date, the title, the mood it was written
+ * in and the first attached photo. The card is tinted with the mood's tone.
  *
  * Dates are formatted here, in composition, so they follow a locale change.
  */
@@ -70,8 +70,12 @@ internal fun EntryCard(
     modifier: Modifier = Modifier,
 ) {
     val locale = LocalLocale.current.platformLocale
-    val fullDateFormatter =
-        remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale) }
+    // Without the weekday, which the column beside it already shows, the date fits on one line
+    // of a narrow phone in every language ("Dec 14, 2026", "2026년 12월 14일").
+    val dateFormatter =
+        remember(locale) {
+            DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "yMMMd"), locale)
+        }
 
     LifeLogCard(
         modifier = modifier.fillMaxWidth(),
@@ -99,9 +103,11 @@ internal fun EntryCard(
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = date.format(fullDateFormatter),
+                    text = date.format(dateFormatter),
                     style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic),
                     color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.height(LifeLogTheme.spacing.extraSmall))
                 Text(
