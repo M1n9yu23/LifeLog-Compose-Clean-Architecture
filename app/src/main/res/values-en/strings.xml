@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">LifeLog</string>
-    <string name="cd_new_memo">New Memo</string>
-    <string name="notification_permission_title">Notification permission required</string>
-    <string name="notification_permission_message">LifeLog needs notification permission to send you reminders. Please allow it in Settings.</string>
-    <string name="notification_permission_positive">Settings</string>
-    <string name="notification_permission_negative">Cancel</string>
+
+    <!-- Bottom navigation -->
+    <string name="destination_home">Home</string>
+    <string name="destination_calendar">Calendar</string>
+    <string name="destination_mood">Mood</string>
+    <string name="destination_gallery">Photos</string>
+
+    <!-- New entry button -->
+    <string name="cd_new_entry">New entry</string>
 </resources>

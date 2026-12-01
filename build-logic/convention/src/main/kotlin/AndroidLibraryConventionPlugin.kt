@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Gyugle
+ * Copyright 2026 MinGyu
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,27 +13,42 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import com.android.build.gradle.LibraryExtension
+import com.android.build.api.dsl.LibraryExtension
+import com.bossmg.android.lifelog.convention.catalogVersionInt
+import com.bossmg.android.lifelog.convention.configureInstrumentedTests
+import com.bossmg.android.lifelog.convention.configureKotlin
+import com.bossmg.android.lifelog.convention.configureUnitTests
+import com.bossmg.android.lifelog.convention.libs
+import com.bossmg.android.lifelog.convention.pathToPackageName
+import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 
+/** The base for every Android library module. */
 class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            with(pluginManager) {
-                apply("com.android.library")
-                apply("org.jetbrains.kotlin.android")
-            }
+            // Not org.jetbrains.kotlin.android: AGP 9 registers the `kotlin` extension itself.
+            pluginManager.apply("com.android.library")
+            pluginManager.apply("org.jetbrains.kotlin.plugin.serialization")
 
             extensions.configure<LibraryExtension> {
-                configureKotlinAndroid(this)
-                defaultConfig.targetSdk = 36
+                namespace = pathToPackageName()
+                compileSdk = catalogVersionInt("projectCompileSdkVersion")
+                compileSdkMinor = catalogVersionInt("projectCompileSdkMinorVersion")
+                defaultConfig.minSdk = catalogVersionInt("projectMinSdkVersion")
+                defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+                compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+                compileOptions.targetCompatibility = JavaVersion.VERSION_17
             }
+            configureKotlin()
+            configureUnitTests()
+            configureInstrumentedTests()
 
             dependencies {
-                add("implementation", versionCatalog.findLibrary("androidx.core.ktx").get())
+                "implementation"(libs.findLibrary("kotlinx-coroutines-core").get())
             }
         }
     }

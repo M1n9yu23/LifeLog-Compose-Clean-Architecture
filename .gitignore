@@ -316,5 +316,7 @@ obj/
 # Local developer notes (not part of the project)
 notes/
 
-# Local Claude Code instructions (personal, not shared)
+# Local editor/tool configuration (personal, not shared)
+.claude/
+CLAUDE.md
 CLAUDE.local.md

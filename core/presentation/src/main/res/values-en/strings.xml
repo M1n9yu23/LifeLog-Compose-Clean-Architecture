@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_unknown">Something went wrong. Try again in a moment.</string>
+    <string name="error_no_internet">No internet connection. Check your connection and try again.</string>
+    <string name="error_request_timeout">The server took too long to respond. Try again in a moment.</string>
+    <string name="error_unauthorized">Your sign-in has expired. Sign in again.</string>
+    <string name="error_disk_full">Your device is out of storage. Free up some space and try again.</string>
+    <string name="error_not_found">Couldn\'t find this entry. It may have been deleted.</string>
+</resources>

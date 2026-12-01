@@ -1,14 +1,9 @@
 plugins {
-    alias(libs.plugins.bossmg.android.feature)
-}
-
-android {
-    namespace = "com.bossmg.android.designsystem"
+    alias(libs.plugins.convention.android.library.compose)
 }
 
 dependencies {
-    implementation(project(":core:domain"))
-
-    implementation(libs.coil.compose)
+    api(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.androidx.core.ktx)
 }

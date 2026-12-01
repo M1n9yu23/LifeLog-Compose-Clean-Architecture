@@ -2,67 +2,65 @@ plugins {
     `kotlin-dsl`
 }
 
-group = "com.bossmg.android.buildlogic"
+group = "com.bossmg.android.lifelog.buildlogic"
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
 dependencies {
-    compileOnly(libs.android.gradlePlugin)
-    compileOnly(libs.kotlin.gradlePlugin)
-    compileOnly(libs.compose.compiler.gradlePlugin)
-    compileOnly(libs.ksp.gradlePlugin)
-    compileOnly(libs.hilt.gradlePlugin)
+    compileOnly(libs.android.gradle.plugin)
+    compileOnly(libs.kotlin.gradle.plugin)
+    compileOnly(libs.compose.gradle.plugin)
+    compileOnly(libs.ksp.gradle.plugin)
+    compileOnly(libs.room.gradle.plugin)
 }
 
-tasks {
-    validatePlugins {
-        enableStricterValidation = true
-        failOnWarning = true
-    }
+tasks.validatePlugins {
+    enableStricterValidation = true
+    failOnWarning = true
 }
 
 gradlePlugin {
     plugins {
-        register("androidApplication") {
-            id = "bossmg.android.application"
-            implementationClass = "AndroidApplicationConventionPlugin"
-        }
-        register("androidLibrary") {
-            id = "bossmg.android.library"
-            implementationClass = "AndroidLibraryConventionPlugin"
-        }
-        register("androidFeature") {
-            id = "bossmg.android.feature"
-            implementationClass = "AndroidFeatureConventionPlugin"
-        }
-        register("androidHilt") {
-            id = "bossmg.android.hilt"
-            implementationClass = "AndroidHiltConventionPlugin"
-        }
-        register("androidRoom") {
-            id = "bossmg.android.room"
-            implementationClass = "AndroidRoomConventionPlugin"
-        }
         register("jvmLibrary") {
-            id = "bossmg.jvm.library"
+            id = libs.plugins.convention.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"
         }
-        register("jvmHilt") {
-            id = "bossmg.jvm.hilt"
-            implementationClass = "JvmHiltConventionPlugin"
+        register("androidLibrary") {
+            id = libs.plugins.convention.android.library.asProvider().get().pluginId
+            implementationClass = "AndroidLibraryConventionPlugin"
         }
-        register("androidFirebase") {
-            id = "bossmg.android.firebase"
-            implementationClass = "AndroidFirebaseConventionPlugin"
+        register("androidLibraryCompose") {
+            id = libs.plugins.convention.android.library.compose.get().pluginId
+            implementationClass = "AndroidLibraryComposeConventionPlugin"
+        }
+        register("androidFeature") {
+            id = libs.plugins.convention.android.feature.get().pluginId
+            implementationClass = "AndroidFeatureConventionPlugin"
+        }
+        register("androidApplication") {
+            id = libs.plugins.convention.android.application.asProvider().get().pluginId
+            implementationClass = "AndroidApplicationConventionPlugin"
+        }
+        register("androidApplicationCompose") {
+            id = libs.plugins.convention.android.application.compose.get().pluginId
+            implementationClass = "AndroidApplicationComposeConventionPlugin"
+        }
+        register("hilt") {
+            id = libs.plugins.convention.hilt.get().pluginId
+            implementationClass = "HiltConventionPlugin"
+        }
+        register("room") {
+            id = libs.plugins.convention.room.get().pluginId
+            implementationClass = "RoomConventionPlugin"
         }
     }
 }

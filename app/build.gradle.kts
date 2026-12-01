@@ -1,61 +1,40 @@
-import java.util.Properties
-
 plugins {
-    alias(libs.plugins.bossmg.android.application)
-    alias(libs.plugins.bossmg.android.hilt)
+    alias(libs.plugins.convention.android.application.compose)
+    alias(libs.plugins.convention.hilt)
     alias(libs.plugins.google.services)
 }
 
 android {
-    namespace = "com.bossmg.android.lifelog"
-
-    buildFeatures {
-        buildConfig = true
-    }
-
-    defaultConfig {
-        applicationId = "com.bossmg.android.lifelog"
-        versionCode = 1
-        versionName = "1.0"
-        resourceConfigurations += listOf("en", "ko")
-
-        val props = Properties()
-        rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(props::load)
-        buildConfigField("String", "WEB_CLIENT_ID", "\"${props["WEB_CLIENT_ID"] ?: ""}\"")
-    }
-
     androidResources {
         generateLocaleConfig = true
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-            )
-        }
+        localeFilters += listOf("en", "ko")
     }
 }
 
 dependencies {
-    implementation(project(":feature:home"))
-    implementation(project(":feature:calendar"))
-    implementation(project(":feature:settings"))
-    implementation(project(":feature:mood"))
-    implementation(project(":feature:memo"))
-    implementation(project(":feature:photo"))
-    implementation(project(":core:designsystem"))
-    implementation(project(":notifications"))
+    implementation(project(":core:camera"))
     implementation(project(":core:domain"))
-    implementation(project(":core:data"))
-    implementation(project(":auth"))
-    implementation(project(":sync"))
+    implementation(project(":core:presentation"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":feature:auth:api"))
+    implementation(project(":feature:auth:impl:data"))
+    implementation(project(":feature:journal:api"))
+    implementation(project(":feature:journal:impl:data"))
+    implementation(project(":feature:journal:impl:presentation"))
+    implementation(project(":feature:reminder:api"))
+    implementation(project(":feature:reminder:impl:data"))
+    implementation(project(":feature:settings:api"))
+    implementation(project(":feature:settings:impl:data"))
+    implementation(project(":feature:settings:impl:presentation"))
 
-    implementation(libs.androidx.core.splashscreen)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.appcompat)
-    implementation(libs.hilt.work)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
+    implementation(libs.timber)
 }

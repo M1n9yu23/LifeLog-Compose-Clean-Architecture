@@ -2,39 +2,47 @@ pluginManagement {
     includeBuild("build-logic")
     repositories {
         google {
-            content {
-                includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("com\\.google.*")
-                includeGroupByRegex("androidx.*")
+            mavenContent {
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
             }
         }
         mavenCentral()
         gradlePluginPortal()
     }
 }
+
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
-        google()
+        google {
+            mavenContent {
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("com.google")
+            }
+        }
         mavenCentral()
     }
 }
 
 rootProject.name = "LifeLog"
+
 include(":app")
-include(":core:data")
+include(":core:camera")
 include(":core:domain")
 include(":core:designsystem")
-include(":core:testing")
-include(":feature:home")
-include(":feature:calendar")
-include(":feature:mood")
-include(":feature:photo")
-include(":feature:memo")
-include(":notifications")
-include(":core:model")
-include(":native")
-include(":feature:settings")
-include(":auth")
-include(":sync")
-include(":core:common")
+include(":core:presentation")
+include(":feature:auth:api")
+include(":feature:auth:impl:data")
+include(":feature:journal:api")
+include(":feature:journal:impl:domain")
+include(":feature:journal:impl:data")
+include(":feature:journal:impl:presentation")
+include(":feature:reminder:api")
+include(":feature:reminder:impl:data")
+include(":feature:settings:api")
+include(":feature:settings:impl:domain")
+include(":feature:settings:impl:data")
+include(":feature:settings:impl:presentation")
