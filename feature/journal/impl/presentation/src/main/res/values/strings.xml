@@ -7,44 +7,44 @@
     <string name="mood_label_excited">설렘</string>
     <string name="mood_label_love">사랑</string>
     <string name="mood_label_proud">뿌듯함</string>
-    <string name="mood_label_okay">무난함</string>
+    <string name="mood_label_okay">보통</string>
     <string name="mood_label_worried">고민</string>
-    <string name="mood_label_tired">피곤</string>
+    <string name="mood_label_tired">졸림</string>
     <string name="mood_label_sad">슬픔</string>
     <string name="mood_label_angry">화남</string>
-    <string name="mood_label_anxious">불안함</string>
-    <string name="mood_label_disappointed">실망함</string>
-    <string name="mood_label_exhausted">피곤함</string>
+    <string name="mood_label_anxious">불안</string>
+    <string name="mood_label_disappointed">실망</string>
+    <string name="mood_label_exhausted">지침</string>
 
     <!-- Month calendar, shared by the calendar tab and the editor's date dialog -->
     <string name="calendar_cd_previous_month">이전 달</string>
     <string name="calendar_cd_next_month">다음 달</string>
 
     <!-- Home -->
-    <string name="home_search_placeholder">내 일기 검색</string>
-    <string name="home_search_hint">검색어를 입력하세요</string>
-    <string name="home_search_empty">\'%s\' 검색 결과가 없습니다</string>
+    <string name="home_search_placeholder">기록 검색</string>
+    <string name="home_search_hint">제목이나 내용으로 찾아 보세요</string>
+    <string name="home_search_empty">\'%s\' 검색 결과가 없어요</string>
     <string name="home_cd_close_search">검색 닫기</string>
     <string name="home_cd_settings">설정</string>
-    <string name="home_empty_title">텅 비었네요…</string>
-    <string name="home_empty_body">먼저 기록해볼까요?</string>
+    <string name="home_empty_title">아직 기록이 없어요</string>
+    <string name="home_empty_body">+ 버튼을 눌러 첫 기록을 써 보세요.</string>
 
     <!-- Mood -->
     <string name="mood_title">기분</string>
 
     <!-- Gallery -->
-    <string name="gallery_empty_title">텅 비었네요…</string>
-    <string name="gallery_empty_body">사진을 채워보세요!</string>
+    <string name="gallery_empty_title">아직 사진이 없어요</string>
+    <string name="gallery_empty_body">기록에 첨부한 사진이 여기에 모여요.</string>
     <string name="gallery_cd_photo">기록에 첨부한 사진</string>
 
     <!-- Editor -->
     <string name="editor_title_new">새 기록</string>
     <string name="editor_title_edit">기록 수정</string>
     <string name="editor_title_placeholder">제목</string>
-    <string name="editor_content_placeholder">나만의 소중한 일상을 기록해보세요 :)</string>
+    <string name="editor_content_placeholder">어떤 일이 있었나요?</string>
     <string name="editor_cd_back">뒤로</string>
     <string name="editor_cd_add_photo">사진 추가</string>
-    <string name="editor_cd_take_photo">카메라로 촬영</string>
+    <string name="editor_cd_take_photo">카메라 열기</string>
     <string name="editor_cd_delete">삭제</string>
     <string name="editor_cd_save">저장</string>
     <string name="editor_cd_photo">첨부한 사진</string>
@@ -57,16 +57,16 @@
     <string name="editor_date_dialog_title">날짜 선택</string>
     <string name="editor_confirm">확인</string>
     <string name="editor_cancel">취소</string>
-    <string name="editor_delete_title">기록을 삭제할까요?</string>
+    <string name="editor_delete_title">이 기록을 삭제할까요?</string>
     <string name="editor_delete_message">삭제한 기록은 되돌릴 수 없어요.</string>
     <string name="editor_delete_confirm">삭제</string>
-    <string name="editor_message_added">새 기록을 추가했어요</string>
-    <string name="editor_message_edited">기록을 수정했어요</string>
+    <string name="editor_message_added">기록을 저장했어요</string>
+    <string name="editor_message_edited">수정한 내용을 저장했어요</string>
     <string name="editor_message_deleted">기록을 삭제했어요</string>
     <string name="editor_camera_permission_title">카메라 권한</string>
-    <string name="editor_camera_rationale_message">사진을 찍어 기록에 붙이려면 카메라 권한이 필요해요.</string>
-    <string name="editor_camera_rationale_confirm">권한 허용</string>
-    <string name="editor_camera_settings_message">카메라 권한이 꺼져 있어요. 설정에서 켜면 사진을 찍어 기록에 붙일 수 있어요.</string>
+    <string name="editor_camera_rationale_message">사진을 찍어 기록에 첨부하려면 카메라 권한이 필요해요.</string>
+    <string name="editor_camera_rationale_confirm">허용</string>
+    <string name="editor_camera_settings_message">카메라 권한이 꺼져 있어요. 사진을 찍으려면 설정에서 권한을 켜 주세요.</string>
     <string name="editor_camera_open_settings">설정 열기</string>
 
     <!-- Camera -->
@@ -74,17 +74,17 @@
     <string name="camera_cd_shutter">사진 찍기</string>
     <string name="camera_cd_captured_photo">방금 찍은 사진</string>
     <string name="camera_retake">다시 찍기</string>
-    <string name="camera_use_photo">사용</string>
+    <string name="camera_use_photo">이 사진 사용</string>
     <string name="camera_retry">다시 시도</string>
     <string name="camera_permission_message">사진을 찍으려면 카메라 권한이 필요해요.</string>
-    <string name="camera_permission_allow">권한 허용</string>
-    <string name="camera_permission_settings_message">카메라 권한이 꺼져 있어요. 설정에서 켜면 사진을 찍을 수 있어요.</string>
+    <string name="camera_permission_allow">허용</string>
+    <string name="camera_permission_settings_message">카메라 권한이 꺼져 있어요. 사진을 찍으려면 설정에서 권한을 켜 주세요.</string>
     <string name="camera_open_settings">설정 열기</string>
-    <string name="camera_error_no_camera">이 기기에는 사용할 수 있는 카메라가 없어요.</string>
-    <string name="camera_error_unavailable">카메라를 시작하지 못했어요.</string>
+    <string name="camera_error_no_camera">이 기기에는 쓸 수 있는 카메라가 없어요.</string>
+    <string name="camera_error_unavailable">카메라를 켜지 못했어요. 다시 시도해 주세요.</string>
     <string name="camera_error_in_use">다른 앱이 카메라를 쓰고 있어요. 그 앱을 닫고 다시 시도해 주세요.</string>
-    <string name="camera_error_disabled">기기 정책으로 카메라가 꺼져 있어요.</string>
-    <string name="camera_error_unsupported">이 기기에서 카메라를 시작할 수 없는 설정이에요.</string>
+    <string name="camera_error_disabled">기기 정책 때문에 카메라를 쓸 수 없어요.</string>
+    <string name="camera_error_unsupported">이 기기에서는 카메라를 켤 수 없어요.</string>
     <string name="camera_error_capture_failed">사진을 찍지 못했어요. 다시 시도해 주세요.</string>
-    <string name="camera_error_save_failed">사진을 저장하지 못했어요. 저장 공간을 확인해 주세요.</string>
+    <string name="camera_error_save_failed">사진을 저장하지 못했어요. 기기 저장 공간을 확인해 주세요.</string>
 </resources>
