@@ -209,7 +209,8 @@ private fun MoodCountTile(
             Text(
                 text = stringResource(moodCount.mood.labelRes),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (moodCount.isSelected) accent else MaterialTheme.colorScheme.onSurface,
+                // Not the tone outline: it is too faint on the tone container to read.
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = moodCount.count.toString(),

@@ -542,7 +542,7 @@ private fun MoodTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val accent = if (isSelected) mood.tone.outlineColor else MaterialTheme.colorScheme.onSurfaceVariant
+    val iconTint = if (isSelected) mood.tone.outlineColor else MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         selected = isSelected,
         onClick = onClick,
@@ -556,11 +556,12 @@ private fun MoodTile(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(LifeLogTheme.spacing.small),
         ) {
-            MoodIcon(mood = mood, size = MoodTileIconSize, tint = accent)
+            MoodIcon(mood = mood, size = MoodTileIconSize, tint = iconTint)
             Text(
                 text = stringResource(mood.labelRes),
                 style = MaterialTheme.typography.labelMedium,
-                color = accent,
+                // Not the tone outline: it is too faint on the tone container to read.
+                color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
