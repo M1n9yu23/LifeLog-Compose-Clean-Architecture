@@ -43,6 +43,7 @@ include(":feature:journal:impl:presentation")
 include(":feature:reminder:api")
 include(":feature:reminder:impl:data")
 include(":feature:settings:api")
+include(":feature:settings:impl:domain")
 
 include(":legacy:app")
 include(":legacy:auth")
