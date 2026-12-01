@@ -45,6 +45,7 @@ include(":feature:reminder:impl:data")
 include(":feature:settings:api")
 include(":feature:settings:impl:domain")
 include(":feature:settings:impl:data")
+include(":feature:settings:impl:presentation")
 
 include(":legacy:app")
 include(":legacy:auth")

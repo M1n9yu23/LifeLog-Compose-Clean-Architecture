@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_cd_back">Back</string>
+    <string name="settings_cancel">Cancel</string>
+
+    <!-- Theme -->
+    <string name="settings_theme_section">Theme</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+
+    <!-- Language -->
+    <string name="settings_language_section">Language</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_language_korean">한국어</string>
+    <string name="settings_language_english">English</string>
+
+    <!-- Account and sync -->
+    <string name="settings_account_section">Account</string>
+    <string name="settings_account_description">Sign in to back up your entries to the cloud and sync them across devices.</string>
+    <string name="settings_sign_in_with_google">Sign in with Google</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_sync_now">Sync now</string>
+    <string name="settings_syncing">Syncing…</string>
+    <string name="settings_sign_out_confirm_message">Signing out first uploads the entries on this device to the cloud, then removes them from this device. Entries also lose their link to photos saved on this device. Continue?</string>
+
+    <!-- Daily reminder -->
+    <string name="settings_reminder_section">Notifications</string>
+    <string name="settings_reminder_title">Daily journal reminder</string>
+    <string name="settings_reminder_description">Get a reminder every morning to write about your day.</string>
+    <string name="settings_reminder_blocked">Notifications are off. Allow them in the system settings to get the daily reminder.</string>
+    <string name="settings_open_settings">Open settings</string>
+    <string name="settings_notification_rationale_title">Allow notifications</string>
+    <string name="settings_notification_rationale_message">The daily reminder needs permission to send notifications. Ask again?</string>
+    <string name="settings_notification_rationale_confirm">Ask again</string>
+
+    <!-- Messages -->
+    <string name="settings_message_signed_in">Signed in.</string>
+    <string name="settings_message_signed_out">Signed out.</string>
+    <string name="settings_message_synced">Sync complete.</string>
+    <string name="settings_error_no_google_account">There is no Google account on this device to sign in with. Add one and try again.</string>
+    <string name="settings_error_sign_in_failed">Couldn\'t sign in. Please try again later.</string>
+    <string name="settings_error_sign_in_invalid_credential">This account can\'t be used to sign in.</string>
+    <string name="settings_error_sign_in_too_many_requests">Too many sign-in attempts. Please try again later.</string>
+    <string name="settings_error_restore_failed">Signed in, but your entries couldn\'t be loaded. They will sync again automatically.</string>
+    <string name="settings_error_sign_out_upload_failed">Your entries couldn\'t be uploaded, so you are still signed in. Check your connection and try again.</string>
+    <string name="settings_error_sign_out_upload_timed_out">Uploading your entries took too long, so you are still signed in. Please try again later.</string>
+    <string name="settings_error_sign_out_clear_failed">Signed out, but the entries on this device couldn\'t be removed.</string>
+</resources>
