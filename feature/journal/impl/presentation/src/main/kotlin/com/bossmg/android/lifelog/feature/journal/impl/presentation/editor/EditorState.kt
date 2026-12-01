@@ -38,6 +38,8 @@ internal data class EditorState(
     /** The open date dialog, or `null` while it is closed. */
     val dateDialog: EditorDateDialogUi? = null,
     val isDeleteConfirmVisible: Boolean = false,
+    /** Asks whether to leave and lose the changes made since the editor opened. */
+    val isDiscardConfirmVisible: Boolean = false,
     val cameraPermission: PermissionState = PermissionState.NOT_DETERMINED,
     /** The Root should ask for the camera permission, once. */
     val isCameraPermissionRequestPending: Boolean = false,
@@ -52,4 +54,6 @@ internal data class EditorState(
     val userMessage: UiText? = null,
     /** The editor is done; the Root closes it and shows this message on the app's snackbar. */
     val finishMessage: UiText? = null,
+    /** The user is leaving without saving; the Root closes the editor. */
+    val isCloseRequested: Boolean = false,
 )

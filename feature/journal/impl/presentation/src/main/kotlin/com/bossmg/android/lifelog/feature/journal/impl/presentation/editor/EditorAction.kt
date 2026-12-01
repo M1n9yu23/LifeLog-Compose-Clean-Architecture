@@ -20,7 +20,12 @@ import com.bossmg.android.lifelog.feature.journal.impl.domain.model.Mood
 import java.time.LocalDate
 
 internal sealed interface EditorAction {
+    /** The back button in the top bar, or the system back gesture. */
     data object OnBackClick : EditorAction
+
+    data object OnDiscardConfirm : EditorAction
+
+    data object OnDiscardDismiss : EditorAction
 
     data object OnSaveClick : EditorAction
 

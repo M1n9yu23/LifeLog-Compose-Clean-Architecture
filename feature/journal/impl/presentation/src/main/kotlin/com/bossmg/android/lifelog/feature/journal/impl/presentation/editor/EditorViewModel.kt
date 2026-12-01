@@ -56,7 +56,8 @@ import java.time.YearMonth
  * Writes a new entry when [entryId] is `null`, otherwise edits that entry.
  *
  * The draft (title, content, mood, date and photos) is kept in the [SavedStateHandle], so an
- * edit in progress survives process death; once restored it wins over the stored entry.
+ * edit in progress survives process death; once restored it wins over the stored entry. The draft
+ * as it was opened is kept there too, so leaving can tell whether anything would be lost.
  */
 @OptIn(SavedStateHandleSaveableApi::class)
 @HiltViewModel(assistedFactory = EditorViewModel.Factory::class)
@@ -94,6 +95,13 @@ internal class EditorViewModel @AssistedInject constructor(
     // Nothing upstream to stop while the screen is away: every field is written here.
     val state: StateFlow<EditorState> = _state.asStateFlow()
 
+    init {
+        // A new entry starts from an empty draft on today; an edit's baseline is the stored entry.
+        if (entryId == null && savedStateHandle.get<String>(KEY_ORIGINAL_DATE) == null) {
+            rememberOriginal(_state.value, title = "", content = "")
+        }
+    }
+
     /** Reads the entry being edited, once per ViewModel, unless a restored draft already holds it. */
     fun initialize() {
         if (isInitialized) return
@@ -104,6 +112,18 @@ internal class EditorViewModel @AssistedInject constructor(
 
     fun onAction(action: EditorAction) {
         when (action) {
+            EditorAction.OnBackClick -> {
+                onBackClick()
+            }
+
+            EditorAction.OnDiscardConfirm -> {
+                _state.update { it.copy(isDiscardConfirmVisible = false, isCloseRequested = true) }
+            }
+
+            EditorAction.OnDiscardDismiss -> {
+                _state.update { it.copy(isDiscardConfirmVisible = false) }
+            }
+
             EditorAction.OnSaveClick -> {
                 save()
             }
@@ -219,9 +239,7 @@ internal class EditorViewModel @AssistedInject constructor(
                 _state.update { it.copy(userMessage = null) }
             }
 
-            EditorAction.OnBackClick,
-            EditorAction.OnAddPhotoClick,
-            -> {
+            EditorAction.OnAddPhotoClick -> {
                 // Handled by the Root.
             }
         }
@@ -247,7 +265,9 @@ internal class EditorViewModel @AssistedInject constructor(
                 } else {
                     title.setTextAndPlaceCursorAtEnd(entry.title)
                     content.setTextAndPlaceCursorAtEnd(entry.content)
-                    updateDraft { it.copy(isLoading = false, date = entry.date, mood = entry.mood, photoUris = entry.photoUris) }
+                    val opened =
+                        updateDraft { it.copy(isLoading = false, date = entry.date, mood = entry.mood, photoUris = entry.photoUris) }
+                    rememberOriginal(opened, title = entry.title, content = entry.content)
                     savedStateHandle[KEY_DRAFT_LOADED] = true
                 }
             }
@@ -287,6 +307,38 @@ internal class EditorViewModel @AssistedInject constructor(
                 .onSuccess { finish(UiText.StringResource(R.string.editor_message_deleted)) }
                 .onFailure { error -> _state.update { it.copy(isSaving = false, userMessage = error.toUiText()) } }
         }
+    }
+
+    private fun onBackClick() {
+        // A save or delete under way has already settled what happens to the draft.
+        if (!_state.value.isSaving && hasUnsavedChanges()) {
+            _state.update { it.copy(isDiscardConfirmVisible = true) }
+        } else {
+            _state.update { it.copy(isCloseRequested = true) }
+        }
+    }
+
+    /** Whether the draft differs from what the editor opened with; never while the entry is still loading. */
+    private fun hasUnsavedChanges(): Boolean {
+        if (!isDraftLoaded) return false
+        val current = _state.value
+        return title.text.toString() != savedStateHandle.get<String>(KEY_ORIGINAL_TITLE) ||
+            content.text.toString() != savedStateHandle.get<String>(KEY_ORIGINAL_CONTENT) ||
+            current.date.toString() != savedStateHandle.get<String>(KEY_ORIGINAL_DATE) ||
+            current.mood.name != savedStateHandle.get<String>(KEY_ORIGINAL_MOOD) ||
+            current.photoUris != savedStateHandle.get<List<String>>(KEY_ORIGINAL_PHOTOS)
+    }
+
+    private fun rememberOriginal(
+        draft: EditorState,
+        title: String,
+        content: String,
+    ) {
+        savedStateHandle[KEY_ORIGINAL_TITLE] = title
+        savedStateHandle[KEY_ORIGINAL_CONTENT] = content
+        savedStateHandle[KEY_ORIGINAL_DATE] = draft.date.toString()
+        savedStateHandle[KEY_ORIGINAL_MOOD] = draft.mood.name
+        savedStateHandle[KEY_ORIGINAL_PHOTOS] = ArrayList(draft.photoUris)
     }
 
     private fun finish(message: UiText) {
@@ -342,12 +394,13 @@ internal class EditorViewModel @AssistedInject constructor(
         _state.update { it.copy(isCameraPermissionRequestPending = true) }
     }
 
-    /** Applies [transform] and writes the draft fields through to the saved state. */
-    private fun updateDraft(transform: (EditorState) -> EditorState) {
+    /** Applies [transform], writes the draft fields through to the saved state and returns the result. */
+    private fun updateDraft(transform: (EditorState) -> EditorState): EditorState {
         val updated = _state.updateAndGet(transform)
         savedStateHandle[KEY_DATE] = updated.date.toString()
         savedStateHandle[KEY_MOOD] = updated.mood.name
         savedStateHandle[KEY_PHOTOS] = ArrayList(updated.photoUris)
+        return updated
     }
 
     private companion object {
@@ -357,5 +410,10 @@ internal class EditorViewModel @AssistedInject constructor(
         const val KEY_MOOD = "editor_mood"
         const val KEY_PHOTOS = "editor_photos"
         const val KEY_DRAFT_LOADED = "editor_draft_loaded"
+        const val KEY_ORIGINAL_TITLE = "editor_original_title"
+        const val KEY_ORIGINAL_CONTENT = "editor_original_content"
+        const val KEY_ORIGINAL_DATE = "editor_original_date"
+        const val KEY_ORIGINAL_MOOD = "editor_original_mood"
+        const val KEY_ORIGINAL_PHOTOS = "editor_original_photos"
     }
 }

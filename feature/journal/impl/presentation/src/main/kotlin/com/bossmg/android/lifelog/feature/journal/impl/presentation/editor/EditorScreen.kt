@@ -16,6 +16,7 @@
 package com.bossmg.android.lifelog.feature.journal.impl.presentation.editor
 
 import android.text.format.DateFormat
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -141,6 +142,7 @@ internal fun EditorRoot(
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     val currentOnFinish by rememberUpdatedState(onFinish)
+    val currentOnBack by rememberUpdatedState(onBack)
     val currentOnOpenCamera by rememberUpdatedState(onOpenCamera)
     val currentOnCapturedPhotoConsumed by rememberUpdatedState(onCapturedPhotoConsumed)
 
@@ -186,6 +188,13 @@ internal fun EditorRoot(
         state.finishMessage?.let { currentOnFinish(it) }
     }
 
+    LaunchedEffect(state.isCloseRequested) {
+        if (state.isCloseRequested) currentOnBack()
+    }
+
+    // The ViewModel decides whether leaving needs a confirmation first.
+    BackHandler { viewModel.onAction(EditorAction.OnBackClick) }
+
     state.userMessage?.let { message ->
         LaunchedEffect(message) {
             snackbarHostState.showSnackbar(message.resolve(context))
@@ -200,10 +209,6 @@ internal fun EditorRoot(
         snackbarHostState = snackbarHostState,
         onAction = { action ->
             when (action) {
-                EditorAction.OnBackClick -> {
-                    onBack()
-                }
-
                 EditorAction.OnAddPhotoClick -> {
                     photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                 }
@@ -437,6 +442,17 @@ private fun EditorDialogs(
             dismissText = stringResource(R.string.editor_cancel),
             onConfirm = { onAction(EditorAction.OnDeleteConfirm) },
             onDismiss = { onAction(EditorAction.OnDeleteDismiss) },
+        )
+    }
+
+    if (state.isDiscardConfirmVisible) {
+        ConfirmDialog(
+            title = stringResource(R.string.editor_discard_title),
+            message = stringResource(R.string.editor_discard_message),
+            confirmText = stringResource(R.string.editor_discard_confirm),
+            dismissText = stringResource(R.string.editor_discard_dismiss),
+            onConfirm = { onAction(EditorAction.OnDiscardConfirm) },
+            onDismiss = { onAction(EditorAction.OnDiscardDismiss) },
         )
     }
 

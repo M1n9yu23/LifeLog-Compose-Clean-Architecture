@@ -692,6 +692,138 @@ class EditorViewModelTest {
         assertThat(viewModel.state.value.isCameraRequested).isFalse()
     }
 
+    // Leaving
+
+    @Test
+    fun back_newEntryUntouched_closesWithoutAsking() {
+        val viewModel = newEntryViewModel()
+
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        assertThat(viewModel.state.value.isCloseRequested).isTrue()
+        assertThat(viewModel.state.value.isDiscardConfirmVisible).isFalse()
+    }
+
+    @Test
+    fun back_newEntryWithTitle_asksBeforeDiscarding() {
+        val viewModel = newEntryViewModel()
+        viewModel.title.setTextAndPlaceCursorAtEnd("Morning coffee")
+
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        assertThat(viewModel.state.value.isDiscardConfirmVisible).isTrue()
+        assertThat(viewModel.state.value.isCloseRequested).isFalse()
+    }
+
+    @Test
+    fun back_newEntryWithPhoto_asksBeforeDiscarding() {
+        val viewModel = newEntryViewModel()
+        viewModel.onAction(EditorAction.OnPhotoCaptured("p1"))
+
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        assertThat(viewModel.state.value.isDiscardConfirmVisible).isTrue()
+    }
+
+    @Test
+    fun back_editUnchanged_closesWithoutAsking() {
+        repository.entries.value = listOf(storedEntry)
+        val viewModel = editViewModel()
+        viewModel.initialize()
+
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        assertThat(viewModel.state.value.isCloseRequested).isTrue()
+        assertThat(viewModel.state.value.isDiscardConfirmVisible).isFalse()
+    }
+
+    @Test
+    fun back_editWithOtherMood_asksBeforeDiscarding() {
+        repository.entries.value = listOf(storedEntry)
+        val viewModel = editViewModel()
+        viewModel.initialize()
+        viewModel.onAction(EditorAction.OnMoodSelect(Mood.SAD))
+
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        assertThat(viewModel.state.value.isDiscardConfirmVisible).isTrue()
+    }
+
+    @Test
+    fun back_editChangedThenChangedBack_closesWithoutAsking() {
+        repository.entries.value = listOf(storedEntry)
+        val viewModel = editViewModel()
+        viewModel.initialize()
+        viewModel.content.setTextAndPlaceCursorAtEnd("Something else")
+        viewModel.content.setTextAndPlaceCursorAtEnd(storedEntry.content)
+
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        assertThat(viewModel.state.value.isCloseRequested).isTrue()
+    }
+
+    @Test
+    fun back_whileLoading_closesWithoutAsking() {
+        repository.entries.value = listOf(storedEntry)
+        val viewModel = editViewModel()
+
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        assertThat(viewModel.state.value.isCloseRequested).isTrue()
+    }
+
+    @Test
+    fun back_restoredEditedDraft_stillAsks() {
+        repository.entries.value = listOf(storedEntry)
+        val handle = SavedStateHandle()
+        val before = editViewModel(handle)
+        before.initialize()
+        before.onAction(EditorAction.OnRemovePhotoClick("p1"))
+
+        val restored = editViewModel(handle)
+        restored.initialize()
+        restored.onAction(EditorAction.OnBackClick)
+
+        assertThat(restored.state.value.isDiscardConfirmVisible).isTrue()
+    }
+
+    @Test
+    fun back_restoredUntouchedNewEntry_closesWithoutAsking() {
+        val handle = SavedStateHandle()
+        newEntryViewModel(handle)
+
+        val restored = newEntryViewModel(handle)
+        restored.onAction(EditorAction.OnBackClick)
+
+        assertThat(restored.state.value.isCloseRequested).isTrue()
+    }
+
+    @Test
+    fun discardConfirm_closesTheEditor() {
+        val viewModel = newEntryViewModel()
+        viewModel.title.setTextAndPlaceCursorAtEnd("Morning coffee")
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        viewModel.onAction(EditorAction.OnDiscardConfirm)
+
+        assertThat(viewModel.state.value.isDiscardConfirmVisible).isFalse()
+        assertThat(viewModel.state.value.isCloseRequested).isTrue()
+        assertThat(repository.entries.value).isEmpty()
+    }
+
+    @Test
+    fun discardDismiss_keepsEditing() {
+        val viewModel = newEntryViewModel()
+        viewModel.title.setTextAndPlaceCursorAtEnd("Morning coffee")
+        viewModel.onAction(EditorAction.OnBackClick)
+
+        viewModel.onAction(EditorAction.OnDiscardDismiss)
+
+        assertThat(viewModel.state.value.isDiscardConfirmVisible).isFalse()
+        assertThat(viewModel.state.value.isCloseRequested).isFalse()
+        assertThat(viewModel.title.text.toString()).isEqualTo("Morning coffee")
+    }
+
     private fun newEntryViewModel(handle: SavedStateHandle = SavedStateHandle()) =
         EditorViewModel(entryId = null, savedStateHandle = handle, repository = repository, clock = clock)
 

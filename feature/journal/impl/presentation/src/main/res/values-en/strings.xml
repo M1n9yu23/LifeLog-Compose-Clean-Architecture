@@ -60,6 +60,10 @@
     <string name="editor_delete_title">Delete this entry?</string>
     <string name="editor_delete_message">You can\'t undo this.</string>
     <string name="editor_delete_confirm">Delete</string>
+    <string name="editor_discard_title">Discard changes?</string>
+    <string name="editor_discard_message">Anything you haven\'t saved will be lost.</string>
+    <string name="editor_discard_confirm">Discard</string>
+    <string name="editor_discard_dismiss">Keep editing</string>
     <string name="editor_message_added">Entry saved</string>
     <string name="editor_message_edited">Changes saved</string>
     <string name="editor_message_deleted">Entry deleted</string>
