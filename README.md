@@ -10,24 +10,28 @@
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="assets/1.png" width="220" alt="스플래시" /><br/><sub><b>스플래시</b></sub></td>
-    <td align="center" width="33%"><img src="assets/2.png" width="220" alt="홈" /><br/><sub><b>홈 · 기록 목록</b></sub></td>
-    <td align="center" width="33%"><img src="assets/11.png" width="220" alt="검색" /><br/><sub><b>검색</b></sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/01-home.png" width="200" alt="홈" /><br/><sub>홈</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/02-search.png" width="200" alt="검색" /><br/><sub>검색</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/03-calendar.png" width="200" alt="캘린더" /><br/><sub>캘린더</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/04-mood.png" width="200" alt="기분 통계" /><br/><sub>기분 통계</sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="assets/4.png" width="220" alt="캘린더" /><br/><sub><b>캘린더</b></sub></td>
-    <td align="center" width="33%"><img src="assets/5.png" width="220" alt="기분 통계" /><br/><sub><b>기분 · 감정 통계</b></sub></td>
-    <td align="center" width="33%"><img src="assets/6.png" width="220" alt="사진 갤러리" /><br/><sub><b>사진 갤러리</b></sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/05-mood-filter.png" width="200" alt="기분별 기록" /><br/><sub>기분별 기록</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/06-gallery.png" width="200" alt="사진" /><br/><sub>사진</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/07-editor.png" width="200" alt="기록 수정" /><br/><sub>기록 수정</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/08-mood-sheet.png" width="200" alt="기분 선택" /><br/><sub>기분 선택</sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="assets/7.png" width="220" alt="기록 작성" /><br/><sub><b>기록 작성</b></sub></td>
-    <td align="center" width="33%"><img src="assets/8.png" width="220" alt="기분 선택" /><br/><sub><b>기분 선택</b></sub></td>
-    <td align="center" width="33%"><img src="assets/9.png" width="220" alt="카메라" /><br/><sub><b>카메라 · CameraX</b></sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/09-date-dialog.png" width="200" alt="날짜 선택" /><br/><sub>날짜 선택</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/10-camera.png" width="200" alt="카메라" /><br/><sub>카메라</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/11-settings.png" width="200" alt="설정" /><br/><sub>설정</sub></td>
+    <td width="25%"></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="assets/10.png" width="220" alt="기록 상세" /><br/><sub><b>기록 상세</b></sub></td>
-    <td align="center" width="33%"><img src="assets/3.png" width="220" alt="설정" /><br/><sub><b>설정 · 테마/언어/계정</b></sub></td>
-    <td align="center" width="33%"></td>
+    <td align="center" width="25%"><img src="assets/screenshots/12-home-dark.png" width="200" alt="홈 (다크 테마)" /><br/><sub>홈 (다크 테마)</sub></td>
+    <td align="center" width="25%"><img src="assets/screenshots/13-editor-dark.png" width="200" alt="기록 수정 (다크 테마)" /><br/><sub>기록 수정 (다크 테마)</sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
   </tr>
 </table>
 
