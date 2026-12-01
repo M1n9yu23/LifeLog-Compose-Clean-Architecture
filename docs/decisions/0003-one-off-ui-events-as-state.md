@@ -5,57 +5,60 @@ date: 2026-11-29
 
 # Model one-off UI events as state the screen consumes and clears
 
-## Context and Problem Statement
+## Context and problem statement
 
-Some things a ViewModel decides happen once: show a snackbar, close the editor after a save and
-show "entry saved" on the app's snackbar, open the camera once the permission is granted, launch
-the permission dialog or the Google account picker. In v1.0 the memo, camera and settings
-ViewModels sent these through a `Channel` the screen collected. A `Channel` event lives outside
-the screen state: it can be lost if the collector is cancelled between receiving and handling it
-(for example during a configuration change), and it cannot be inspected as part of the state in
-a test. How should one-off things reach the UI?
+Some things a ViewModel decides should happen exactly once: show a snackbar, close the editor
+after a save and show "entry saved" on the app's snackbar, open the camera once the permission is
+granted, launch the permission dialog or the Google account picker. In v1.0 the memo, camera and
+settings ViewModels sent these through a `Channel` that the screen collected.
 
-## Decision Drivers
+A `Channel` event lives outside the screen state. If the collector is cancelled between receiving
+an event and handling it (during a configuration change, for example), the event is lost. It also
+can't be checked as part of the state in a test. How should one-off things reach the UI?
 
-- No message or navigation may be lost or delivered twice across rotation and lifecycle changes.
-- Screen tests should assert one state value, not a state stream plus an event stream.
+## Decision drivers
+
+- No message or navigation is lost or delivered twice across rotation and lifecycle changes.
+- A screen test checks one state value, not a state stream plus an event stream.
 - One source of truth per screen.
 
-## Considered Options
+## Considered options
 
-- A `Channel` (or `SharedFlow`) of events next to the state.
-- State fields the Root consumes and then clears with an action.
+- A `Channel` (or `SharedFlow`) of events next to the state. This is what v1.0 did, with the
+  delivery problem above.
+- State fields that the Root handles and then clears with an action.
 
-## Decision Outcome
+## Decision outcome
 
-Chosen option: "state fields the Root consumes and then clears with an action", because the
-state is already lifecycle-safe and the clearing action makes "handled" explicit.
+Chosen option: state fields the Root clears with an action, because the state already survives
+the lifecycle, and the clearing action makes "handled" explicit.
 
 - A one-off thing is a nullable or boolean field of `XState`: `userMessage: UiText?`,
   `finishMessage: UiText?` (editor), `isCameraRequested`, `isCameraPermissionRequestPending`,
   `isNotificationPermissionRequestPending`, `isGoogleSignInRequestPending`.
-- The Root reacts to it in a `LaunchedEffect` keyed on the field and sends the matching action
+- The Root reacts in a `LaunchedEffect` keyed on the field and sends the matching action
   (`OnMessageShown`, `OnCameraOpened`, `OnCameraPermissionRequestLaunched`,
-  `OnGoogleSignInLaunched`), which clears it. Where reopening must be prevented, the action is sent
+  `OnGoogleSignInLaunched`), which clears it. Where reopening must not happen, the action is sent
   before navigating.
-- Work in flight is also state (`isRequestingCameraPermission`, `isSigningIn`, `isSaving`), so
-  buttons are disabled while it runs and the state survives rotation.
+- Work in progress is state too (`isRequestingCameraPermission`, `isSigningIn`, `isSaving`), so
+  buttons stay disabled while it runs, also after rotation.
 - No screen uses a `Channel` or an event type.
 
 ### Consequences
 
-- Good, because a rotation or a stopped screen cannot drop the message: it stays in the state
-  until the Root shows it.
-- Good, because ViewModel tests assert `state.value` after an action, including "the message was
+- Good, because rotation or a stopped screen can't drop a message: it stays in the state until
+  the Root shows it.
+- Good, because ViewModel tests check `state.value` after an action, including "the message was
   cleared".
-- Good, because request flags in the state let the screen disable the buttons that would start
-  the same request twice.
-- Bad, because every one-off field needs a clearing action and the Root must remember to send it;
-  a field left set is handled again whenever the Root re-enters composition, for example after
-  rotation.
-- Bad, because the state classes grow (the editor state has a dozen such fields).
+- Good, because request flags in the state let the screen disable buttons that would start the
+  same request twice.
+- Bad, because every one-off field needs a clearing action, and the Root has to send it. A field
+  that is never cleared is handled again whenever the Root re-enters composition, for example
+  after rotation.
+- Bad, because the state classes grow. The editor state has 17 fields, most of them flags for
+  dialogs, permission requests and one-off messages.
 
-## More Information
+## More information
 
-Messages that outlive the screen that raised them (the editor's "entry saved") are handed to the
-app's snackbar through a `(UiText) -> Unit` callback passed into the journal graph.
+A message that has to outlive its screen (the editor's "entry saved") goes to the app's snackbar
+through a `(UiText) -> Unit` callback passed into the journal graph.

@@ -1,11 +1,10 @@
-# Architectural Decision Log
+# Architectural decision log
 
-This is the index of Architectural Decision Records (ADRs) for LifeLog, kept in the
-[MADR](https://adr.github.io/madr/) format. Each row links to one decision record. New decisions
-are appended with the next incrementing ID; accepted records are an immutable historical log — a
-changed decision is captured as a new ADR that supersedes the old one.
+Decisions about LifeLog that are hard to reverse, in the [MADR](https://adr.github.io/madr/)
+format. A new record takes the next number. Accepted records are not edited: when a decision
+changes, a new record replaces the old one.
 
-Every record also has a Korean version (`NNNN-*.ko.md`); see [index.ko.md](index.ko.md).
+Each record also has a Korean version (`NNNN-*.ko.md`), listed in [index.ko.md](index.ko.md).
 
 | ID   | Title                                                                                                                  | Status   | Date       |
 | ---- | ---------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
