@@ -408,6 +408,68 @@ class JournalSyncEngineTest {
             assertThat(dao.rows.value.getValue("a").title).isEqualTo("Edited here")
         }
 
+    // An edit saved after the pull read the local rows, before it wrote: saving does not take the engine's lock.
+
+    @Test
+    fun syncNow_fullPull_keepsARowEditedAfterTheLocalRowsWereRead() =
+        runTest {
+            dao.seed(row("a", title = "Old", isSynced = true, photoUris = listOf("content://p/1")))
+            searchIndex.update(dao.rows.value.values.toList())
+            remote.seed(USER_ID, document("a", title = "Cloud", updatedAt = 99))
+            val edited =
+                row("a", title = "Edited here", isSynced = false, updatedAt = 50, photoUris = listOf("content://p/1", "content://p/2"))
+            dao.afterSyncedRead = { dao.upsert(edited) }
+
+            assertThat(engine.syncNow()).isEqualTo(Outcome.Success(Unit))
+
+            assertThat(dao.rows.value.getValue("a")).isEqualTo(edited)
+            assertThat(searchIndex.documents.getValue("a").first).isEqualTo("Old")
+        }
+
+    @Test
+    fun syncNow_fullPull_keepsARowEditedAfterTheLocalRowsWereReadThatTheCloudNoLongerHas() =
+        runTest {
+            dao.seed(row("a", isSynced = true, photoUris = listOf("content://p/1")))
+            searchIndex.update(dao.rows.value.values.toList())
+            dao.afterSyncedRead = { dao.upsert(row("a", title = "Edited here", isSynced = false, photoUris = listOf("content://p/1"))) }
+
+            assertThat(engine.syncNow()).isEqualTo(Outcome.Success(Unit))
+
+            assertThat(dao.rows.value.getValue("a").title).isEqualTo("Edited here")
+            assertThat(searchIndex.documents.keys).containsOnly("a")
+            assertThat(imageUriAccess.released).isEmpty()
+        }
+
+    @Test
+    fun syncNow_incrementalPull_keepsARowEditedAfterTheLocalRowsWereRead() =
+        runTest {
+            syncStates.watermarks[USER_ID] = WATERMARK
+            dao.seed(row("a", title = "Old", isSynced = true))
+            remote.seed(USER_ID, document("a", title = "Cloud", updatedAt = WATERMARK))
+            dao.afterSyncedRead = { dao.upsert(row("a", title = "Edited here", isSynced = false, updatedAt = 50)) }
+
+            engine.syncNow()
+
+            assertThat(dao.rows.value.getValue("a").title).isEqualTo("Edited here")
+            assertThat(dao.rows.value.getValue("a").isSynced).isFalse()
+        }
+
+    @Test
+    fun syncNow_tombstoneForARowDeletedHereAfterTheLocalRowsWereRead_keepsTheDeletionForTheNextPush() =
+        runTest {
+            syncStates.watermarks[USER_ID] = WATERMARK
+            dao.seed(row("a", isSynced = true, photoUris = listOf("content://p/1")))
+            remote.seedTombstone(USER_ID, "a", deletedAt = WATERMARK)
+            dao.afterSyncedRead = { dao.markDeleted("a", updatedAt = 50) }
+
+            assertThat(engine.syncNow()).isEqualTo(Outcome.Success(Unit))
+
+            val stored = dao.rows.value.getValue("a")
+            assertThat(stored.isDeleted).isTrue()
+            assertThat(stored.isSynced).isFalse()
+            assertThat(imageUriAccess.released).isEmpty()
+        }
+
     @Test
     fun syncNow_tombstoneForAnUnknownEntry_succeeds() =
         runTest {

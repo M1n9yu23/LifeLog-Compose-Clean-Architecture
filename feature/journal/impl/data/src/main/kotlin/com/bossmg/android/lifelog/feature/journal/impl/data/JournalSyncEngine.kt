@@ -18,8 +18,10 @@ package com.bossmg.android.lifelog.feature.journal.impl.data
 import com.bossmg.android.lifelog.core.domain.DataError
 import com.bossmg.android.lifelog.core.domain.EmptyOutcome
 import com.bossmg.android.lifelog.core.domain.Outcome
+import com.bossmg.android.lifelog.core.domain.asEmptyOutcome
 import com.bossmg.android.lifelog.core.domain.flatMap
 import com.bossmg.android.lifelog.core.domain.getOrNull
+import com.bossmg.android.lifelog.core.domain.map
 import com.bossmg.android.lifelog.core.domain.onFailure
 import com.bossmg.android.lifelog.core.domain.onSuccess
 import com.bossmg.android.lifelog.feature.auth.api.Session
@@ -45,7 +47,9 @@ import javax.inject.Singleton
  * signing out and the wipe after it never interleave.
  *
  * Conflicts are resolved as the existing app did: a row changed on this device and not yet pushed
- * (dirty) is never overwritten or removed by a pull; otherwise the cloud copy wins. Photos stay on
+ * (dirty) is never overwritten or removed by a pull; otherwise the cloud copy wins. Saving an entry
+ * does not take this engine's lock, so the database checks for a dirty row in the same transaction
+ * that writes the pull: an edit saved while a pull runs is kept as well. Photos stay on
  * the device: a pulled entry keeps the photos this device already had for it.
  *
  * While nobody is signed in, [syncNow] and [pushPendingChanges] succeed without doing anything:
@@ -145,15 +149,15 @@ internal class JournalSyncEngine @Inject constructor(
                 is Outcome.Failure -> return all
                 is Outcome.Success -> all.data
             }
-        val rows =
-            when (val state = localState()) {
-                is Outcome.Failure -> return state
-                is Outcome.Success -> state.data
+        val synced =
+            when (val rows = syncedRowsById()) {
+                is Outcome.Failure -> return rows
+                is Outcome.Success -> rows.data
             }
         val remoteIds = documents.mapTo(HashSet()) { it.id }
         // Synced rows the cloud no longer has were deleted on another device.
-        val missing = rows.synced.values.filter { it.id !in remoteIds && it.id !in rows.dirtyIds }
-        return store(documents, rows).flatMap { hardDelete(missing) }
+        val missing = synced.values.filter { it.id !in remoteIds }
+        return store(documents, synced).flatMap { removeDeletedElsewhere(missing) }
     }
 
     private suspend fun incrementalPull(userId: String, since: Long): EmptyOutcome<DataError> {
@@ -167,23 +171,39 @@ internal class JournalSyncEngine @Inject constructor(
                 is Outcome.Failure -> return deleted
                 is Outcome.Success -> deleted.data
             }
-        val rows =
-            when (val state = localState()) {
-                is Outcome.Failure -> return state
-                is Outcome.Success -> state.data
+        val synced =
+            when (val rows = syncedRowsById()) {
+                is Outcome.Failure -> return rows
+                is Outcome.Success -> rows.data
             }
-        // Every row that is not dirty is synced, so the synced rows are the ones a tombstone can remove.
-        val deleted = deletedIds.filter { it !in rows.dirtyIds }.mapNotNull { rows.synced[it] }
-        return store(documents, rows).flatMap { hardDelete(deleted) }
+        // Only a synced row can be removed by a tombstone; a dirty one is pushed again instead.
+        val deleted = deletedIds.mapNotNull { synced[it] }
+        return store(documents, synced).flatMap { removeDeletedElsewhere(deleted) }
     }
 
-    /** Stores the pulled [documents] that are not dirty here, keeping the photos this device has for them. */
-    private suspend fun store(documents: List<JournalEntryDocument>, rows: LocalState): EmptyOutcome<DataError.Local> =
-        local.upsertRows(
-            documents
-                .filter { it.id !in rows.dirtyIds }
-                .map { it.toSyncedEntity(photoUris = rows.synced[it.id]?.photoUris.orEmpty()) },
-        )
+    /**
+     * Stores the pulled [documents], keeping the photos this device has for them. The data source
+     * skips every row that is dirty when it writes, including one saved after [synced] was read.
+     * A row that is not dirty then has not changed since [synced] was read (only this engine,
+     * under its lock, marks a row synced), so its photos in [synced] are current.
+     */
+    private suspend fun store(
+        documents: List<JournalEntryDocument>,
+        synced: Map<String, JournalEntryEntity>,
+    ): EmptyOutcome<DataError.Local> =
+        local.upsertPulledRows(documents.map { it.toSyncedEntity(photoUris = synced[it.id]?.photoUris.orEmpty()) })
+
+    /**
+     * Removes [rows] deleted on another device unless they became dirty since they were read, and
+     * releases the photo permissions of the removed rows that no remaining entry uses.
+     */
+    private suspend fun removeDeletedElsewhere(rows: List<JournalEntryEntity>): EmptyOutcome<DataError.Local> {
+        if (rows.isEmpty()) return Outcome.Success(Unit)
+        return local
+            .hardDeleteSynced(rows.map { it.id })
+            .onSuccess { removed -> releaseUnreferenced(rows.filter { it.id in removed }.flatMap { it.photoUris }) }
+            .asEmptyOutcome()
+    }
 
     /** Removes [rows] for good and releases the photo permissions no remaining entry uses. */
     private suspend fun hardDelete(rows: List<JournalEntryEntity>): EmptyOutcome<DataError.Local> {
@@ -201,35 +221,9 @@ internal class JournalSyncEngine @Inject constructor(
         imageUriAccess.release(uris.filterNot { it in referenced }.distinct())
     }
 
-    private suspend fun localState(): Outcome<LocalState, DataError.Local> {
-        val unsynced =
-            when (val rows = local.unsyncedRows()) {
-                is Outcome.Failure -> return rows
-                is Outcome.Success -> rows.data
-            }
-        val deleted =
-            when (val rows = local.deletedUnsyncedRows()) {
-                is Outcome.Failure -> return rows
-                is Outcome.Success -> rows.data
-            }
-        val synced =
-            when (val rows = local.syncedRows()) {
-                is Outcome.Failure -> return rows
-                is Outcome.Success -> rows.data
-            }
-        return Outcome.Success(
-            LocalState(
-                dirtyIds = (unsynced + deleted).mapTo(HashSet()) { it.id },
-                synced = synced.associateBy { it.id },
-            ),
-        )
-    }
-
-    /** The rows a pull must not touch ([dirtyIds]) and those it may replace or remove ([synced], by id). */
-    private class LocalState(
-        val dirtyIds: Set<String>,
-        val synced: Map<String, JournalEntryEntity>,
-    )
+    /** The rows a pull may replace or remove, by id. */
+    private suspend fun syncedRowsById(): Outcome<Map<String, JournalEntryEntity>, DataError.Local> =
+        local.syncedRows().map { rows -> rows.associateBy { it.id } }
 
     private companion object {
         /** How far an incremental pull reaches back before the watermark, for clocks that differ between devices. */

@@ -63,11 +63,11 @@ class RoomJournalDataSourceTest {
         }
 
     @Test
-    fun upsertRows_pulledRows_storesAndIndexesThem() =
+    fun upsertPulledRows_pulledRows_storesAndIndexesThem() =
         runTest {
-            entryDao.seed(row("a", title = "old"))
+            entryDao.seed(row("a", title = "old", isSynced = true))
 
-            val outcome = dataSource.upsertRows(listOf(row("a", title = "new", isSynced = true), row("b", isSynced = true)))
+            val outcome = dataSource.upsertPulledRows(listOf(row("a", title = "new", isSynced = true), row("b", isSynced = true)))
 
             assertThat(outcome).isEqualTo(Outcome.Success(Unit))
             assertThat(entryDao.rows.value.getValue("a").title).isEqualTo("new")
@@ -76,19 +76,43 @@ class RoomJournalDataSourceTest {
         }
 
     @Test
-    fun upsertRows_empty_succeedsWithoutWriting() =
+    fun upsertPulledRows_rowsWithUnpushedChanges_keepsThemAndIndexesOnlyStoredRows() =
         runTest {
-            entryDao.failure = SQLiteException()
+            entryDao.seed(row("edited", title = "local"), row("deleted", title = "local", isDeleted = true))
+            searchIndex.documents["edited"] = "local" to "content"
 
-            assertThat(dataSource.upsertRows(emptyList())).isEqualTo(Outcome.Success(Unit))
+            val outcome =
+                dataSource.upsertPulledRows(
+                    listOf(
+                        row("edited", title = "cloud", isSynced = true),
+                        row("deleted", title = "cloud", isSynced = true),
+                        row("new", title = "cloud", isSynced = true),
+                    ),
+                )
+
+            assertThat(outcome).isEqualTo(Outcome.Success(Unit))
+            assertThat(entryDao.rows.value.getValue("edited").title).isEqualTo("local")
+            assertThat(entryDao.rows.value.getValue("edited").isSynced).isFalse()
+            assertThat(entryDao.rows.value.getValue("deleted").isDeleted).isTrue()
+            assertThat(entryDao.rows.value.getValue("new").title).isEqualTo("cloud")
+            assertThat(searchIndex.documents.keys).containsExactlyInAnyOrder("edited", "new")
+            assertThat(searchIndex.documents.getValue("edited").first).isEqualTo("local")
         }
 
     @Test
-    fun upsertRows_diskFull_returnsDiskFullAndLeavesIndexAlone() =
+    fun upsertPulledRows_empty_succeedsWithoutWriting() =
+        runTest {
+            entryDao.failure = SQLiteException()
+
+            assertThat(dataSource.upsertPulledRows(emptyList())).isEqualTo(Outcome.Success(Unit))
+        }
+
+    @Test
+    fun upsertPulledRows_diskFull_returnsDiskFullAndLeavesIndexAlone() =
         runTest {
             entryDao.failure = SQLiteFullException()
 
-            assertThat(dataSource.upsertRows(listOf(row("a")))).isEqualTo(Outcome.Failure(DataError.Local.DISK_FULL))
+            assertThat(dataSource.upsertPulledRows(listOf(row("a")))).isEqualTo(Outcome.Failure(DataError.Local.DISK_FULL))
             assertThat(searchIndex.documents).isEmpty()
         }
 
@@ -141,6 +165,38 @@ class RoomJournalDataSourceTest {
             entryDao.failure = SQLiteException()
 
             assertThat(dataSource.hardDelete(listOf("a"))).isEqualTo(Outcome.Failure(DataError.Local.UNKNOWN))
+            assertThat(searchIndex.documents.keys).containsOnly("a")
+        }
+
+    @Test
+    fun hardDeleteSynced_mixedRows_removesOnlySyncedRowsAndTheirIndexEntries() =
+        runTest {
+            entryDao.seed(row("synced", isSynced = true), row("edited"), row("deleted", isDeleted = true), row("kept", isSynced = true))
+            listOf("synced", "edited", "kept").forEach { searchIndex.documents[it] = "t" to "c" }
+
+            val outcome = dataSource.hardDeleteSynced(listOf("synced", "edited", "deleted", "unknown"))
+
+            assertThat(outcome).isEqualTo(Outcome.Success(setOf("synced")))
+            assertThat(entryDao.rows.value.keys).containsOnly("edited", "deleted", "kept")
+            assertThat(searchIndex.documents.keys).containsOnly("edited", "kept")
+        }
+
+    @Test
+    fun hardDeleteSynced_empty_succeedsWithoutTouchingStorage() =
+        runTest {
+            entryDao.failure = SQLiteException()
+
+            assertThat(dataSource.hardDeleteSynced(emptyList())).isEqualTo(Outcome.Success(emptySet()))
+        }
+
+    @Test
+    fun hardDeleteSynced_storageFailure_keepsIndexEntries() =
+        runTest {
+            entryDao.seed(row("a", isSynced = true))
+            searchIndex.documents["a"] = "t" to "c"
+            entryDao.failure = SQLiteException()
+
+            assertThat(dataSource.hardDeleteSynced(listOf("a"))).isEqualTo(Outcome.Failure(DataError.Local.UNKNOWN))
             assertThat(searchIndex.documents.keys).containsOnly("a")
         }
 

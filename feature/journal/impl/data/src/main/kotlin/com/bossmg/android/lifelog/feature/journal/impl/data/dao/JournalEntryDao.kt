@@ -107,6 +107,39 @@ internal interface JournalEntryDao {
     @Upsert
     suspend fun upsertAll(entries: List<JournalEntryEntity>)
 
+    /** The ids among [ids] of rows with a change not yet pushed (edited or deleted on this device). */
+    @Query("SELECT id FROM journal_entries WHERE isSynced = 0 AND id IN (:ids)")
+    suspend fun getUnsyncedIds(ids: List<String>): List<String>
+
+    /** The ids among [ids] of rows identical to the cloud copy. */
+    @Query("SELECT id FROM journal_entries WHERE isSynced = 1 AND id IN (:ids)")
+    suspend fun getSyncedIds(ids: List<String>): List<String>
+
+    /**
+     * Stores the pulled [entries] except those whose row has a change not yet pushed, and returns
+     * the stored ones. The check and the write share one transaction, so an edit saved while the
+     * pull was running is never replaced by the cloud copy; the next push sends it instead.
+     */
+    @Transaction
+    suspend fun upsertPulled(entries: List<JournalEntryEntity>): List<JournalEntryEntity> {
+        val unsynced = entries.map { it.id }.chunked(MAX_IDS_PER_STATEMENT).flatMapTo(HashSet()) { getUnsyncedIds(it) }
+        val stored = entries.filterNot { it.id in unsynced }
+        if (stored.isNotEmpty()) upsertAll(stored)
+        return stored
+    }
+
+    /**
+     * Removes the rows with [ids] that are still synced and returns their ids. A row edited or
+     * deleted on this device since the caller read it stays: the check and the delete share one
+     * transaction, as in [upsertPulled].
+     */
+    @Transaction
+    suspend fun hardDeleteSynced(ids: List<String>): List<String> {
+        val synced = ids.chunked(MAX_IDS_PER_STATEMENT).flatMap { getSyncedIds(it) }
+        hardDeleteByIds(synced)
+        return synced
+    }
+
     /** Inserts the rows whose id is not stored yet; returns each row's rowid, or -1 where it was skipped. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAllIgnoringConflicts(entries: List<JournalEntryEntity>): List<Long>

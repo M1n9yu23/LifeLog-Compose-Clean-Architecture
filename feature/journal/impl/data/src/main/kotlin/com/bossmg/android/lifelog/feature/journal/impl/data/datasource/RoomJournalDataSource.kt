@@ -126,11 +126,16 @@ internal class RoomJournalDataSource @Inject constructor(
     /** Rows identical to the cloud copy. */
     suspend fun syncedRows(): Outcome<List<JournalEntryEntity>, DataError.Local> = storageCall { entryDao.getSynced() }
 
-    /** Inserts or replaces [rows] (pulled from the cloud) and indexes them. */
-    suspend fun upsertRows(rows: List<JournalEntryEntity>): EmptyOutcome<DataError.Local> {
+    /**
+     * Inserts or replaces [rows] (pulled from the cloud) and indexes them, except where the stored
+     * row has a change not yet pushed: that change wins, even when it was saved after the caller
+     * last read the rows.
+     */
+    suspend fun upsertPulledRows(rows: List<JournalEntryEntity>): EmptyOutcome<DataError.Local> {
         if (rows.isEmpty()) return Outcome.Success(Unit)
-        return storageCall { entryDao.upsertAll(rows) }
-            .onSuccess { searchIndex.update(rows) }
+        return storageCall { entryDao.upsertPulled(rows) }
+            .onSuccess { stored -> searchIndex.update(stored) }
+            .asEmptyOutcome()
     }
 
     /** Inserts the [rows] whose id is not stored yet, leaving existing rows untouched, and indexes the inserted ones. */
@@ -153,6 +158,18 @@ internal class RoomJournalDataSource @Inject constructor(
         if (ids.isEmpty()) return Outcome.Success(Unit)
         return storageCall { entryDao.hardDeleteByIds(ids) }
             .onSuccess { searchIndex.remove(ids) }
+    }
+
+    /**
+     * Removes the rows with [ids] that are still synced, drops them from the index and returns
+     * their ids. A row with a change not yet pushed stays, even when it was changed after the
+     * caller last read the rows.
+     */
+    suspend fun hardDeleteSynced(ids: List<String>): Outcome<Set<String>, DataError.Local> {
+        if (ids.isEmpty()) return Outcome.Success(emptySet())
+        return storageCall { entryDao.hardDeleteSynced(ids) }
+            .onSuccess { removed -> searchIndex.remove(removed) }
+            .map { removed -> removed.toSet() }
     }
 
     /** Removes every row and every sync watermark, then empties the index. */

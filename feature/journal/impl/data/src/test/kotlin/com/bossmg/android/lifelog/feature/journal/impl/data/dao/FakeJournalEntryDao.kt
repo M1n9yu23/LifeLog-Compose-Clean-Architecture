@@ -24,7 +24,8 @@ import kotlinx.coroutines.flow.update
 
 /**
  * An in-memory [JournalEntryDao] with the same filters and ordering as the queries. Every suspend
- * call throws [failure] while it is set, as a failing database would.
+ * call throws [failure] while it is set, as a failing database would. [afterSyncedRead] runs after
+ * [getSynced] has read its rows, to change a row between a read and the write that follows it.
  */
 internal class FakeJournalEntryDao(
     private val syncStates: FakeSyncStateDao = FakeSyncStateDao(),
@@ -32,6 +33,8 @@ internal class FakeJournalEntryDao(
     val rows = MutableStateFlow<Map<String, JournalEntryEntity>>(emptyMap())
 
     var failure: Exception? = null
+
+    var afterSyncedRead: (suspend () -> Unit)? = null
 
     var getAllCount: Int = 0
         private set
@@ -111,12 +114,24 @@ internal class FakeJournalEntryDao(
 
     override suspend fun getSynced(): List<JournalEntryEntity> {
         checkFailure()
-        return rows.value.values.filter { it.isSynced && !it.isDeleted }
+        val synced = rows.value.values.filter { it.isSynced && !it.isDeleted }
+        afterSyncedRead?.invoke()
+        return synced
     }
 
     override suspend fun upsertAll(entries: List<JournalEntryEntity>) {
         checkFailure()
         rows.update { current -> current + entries.associateBy { it.id } }
+    }
+
+    override suspend fun getUnsyncedIds(ids: List<String>): List<String> {
+        checkFailure()
+        return ids.filter { id -> rows.value[id]?.isSynced == false }
+    }
+
+    override suspend fun getSyncedIds(ids: List<String>): List<String> {
+        checkFailure()
+        return ids.filter { id -> rows.value[id]?.isSynced == true }
     }
 
     override suspend fun insertAllIgnoringConflicts(entries: List<JournalEntryEntity>): List<Long> {

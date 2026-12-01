@@ -282,6 +282,74 @@ class JournalEntryDaoTest {
         }
 
     @Test
+    fun upsertPulled_rowsWithUnpushedChanges_keepsThemAndStoresTheRest() =
+        runTest {
+            dao.upsertAll(
+                listOf(
+                    row("synced", title = "old", isSynced = true),
+                    row("edited", title = "local", isSynced = false),
+                    row("deleted", title = "local", isSynced = false, isDeleted = true),
+                ),
+            )
+            val pulled =
+                listOf("synced", "edited", "deleted", "new").map { row(it, title = "cloud", updatedAt = 9, isSynced = true) }
+
+            val stored = dao.upsertPulled(pulled)
+
+            assertThat(stored.map { it.id }).containsExactly("synced", "new")
+            assertThat(dao.getById("synced")).isNotNull().prop(JournalEntryEntity::title).isEqualTo("cloud")
+            assertThat(dao.getById("new")).isNotNull().prop(JournalEntryEntity::title).isEqualTo("cloud")
+            assertThat(dao.getUnsynced()).containsExactly(row("edited", title = "local", isSynced = false))
+            assertThat(dao.getDeletedUnsynced())
+                .containsExactly(row("deleted", title = "local", isSynced = false, isDeleted = true))
+        }
+
+    @Test
+    fun upsertPulled_moreIdsThanOneStatementAllows_skipsEveryUnsyncedRow() =
+        runTest {
+            val ids = (1..1_200).map { "id-$it" }
+            dao.upsertAll(listOf(row("id-1", title = "local"), row("id-1200", title = "local")))
+
+            val stored = dao.upsertPulled(ids.map { row(it, title = "cloud", isSynced = true) })
+
+            assertThat(stored.size).isEqualTo(1_198)
+            assertThat(dao.getUnsynced().map { it.id }).containsExactlyInAnyOrder("id-1", "id-1200")
+            assertThat(dao.getUnsynced().map { it.title }).containsExactly("local", "local")
+        }
+
+    @Test
+    fun hardDeleteSynced_rowsWithUnpushedChanges_keepsThemAndRemovesTheRest() =
+        runTest {
+            dao.upsertAll(
+                listOf(
+                    row("synced", isSynced = true),
+                    row("edited", isSynced = false),
+                    row("deleted", isSynced = false, isDeleted = true),
+                    row("kept", isSynced = true),
+                ),
+            )
+
+            val removed = dao.hardDeleteSynced(listOf("synced", "edited", "deleted", "unknown"))
+
+            assertThat(removed).containsExactly("synced")
+            assertThat(dao.getSynced().map { it.id }).containsExactly("kept")
+            assertThat(dao.getUnsynced().map { it.id }).containsExactly("edited")
+            assertThat(dao.getDeletedUnsynced().map { it.id }).containsExactly("deleted")
+        }
+
+    @Test
+    fun hardDeleteSynced_moreIdsThanOneStatementAllows_removesEverySyncedRow() =
+        runTest {
+            val ids = (1..1_200).map { "id-$it" }
+            dao.upsertAll(ids.map { row(it, isSynced = it != "id-1200") })
+
+            val removed = dao.hardDeleteSynced(ids)
+
+            assertThat(removed.size).isEqualTo(1_199)
+            assertThat(dao.getAll().map { it.id }).containsExactly("id-1200")
+        }
+
+    @Test
     fun insertAllIgnoringConflicts_existingId_keepsLocalRowAndReportsSkip() =
         runTest {
             dao.upsert(row("a", title = "local"))
