@@ -32,7 +32,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import java.time.Clock
 import java.time.LocalDate
 import java.time.YearMonth
@@ -85,9 +84,19 @@ internal class CalendarViewModel @Inject constructor(
     fun onAction(action: CalendarAction) {
         when (action) {
             is CalendarAction.OnDateClick -> selectedDate.value = action.date
-            CalendarAction.OnPreviousMonthClick -> month.update { it.minusMonths(1) }
-            CalendarAction.OnNextMonthClick -> month.update { it.plusMonths(1) }
+            CalendarAction.OnPreviousMonthClick -> showMonth(month.value.minusMonths(1))
+            CalendarAction.OnNextMonthClick -> showMonth(month.value.plusMonths(1))
             is CalendarAction.OnEntryClick -> Unit
         }
+    }
+
+    /**
+     * Shows [target] and selects a day in it, so the list under the grid always belongs to the
+     * month on screen: today in today's month, the first day in any other.
+     */
+    private fun showMonth(target: YearMonth) {
+        val today = LocalDate.now(clock)
+        selectedDate.value = if (YearMonth.from(today) == target) today else target.atDay(1)
+        month.value = target
     }
 }

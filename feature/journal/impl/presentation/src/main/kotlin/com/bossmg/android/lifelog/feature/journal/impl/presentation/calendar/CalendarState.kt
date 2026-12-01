@@ -24,7 +24,7 @@ import java.time.YearMonth
 internal data class CalendarState(
     /** The month the grid shows. */
     val month: YearMonth,
-    /** The day whose entries are listed; it may lie outside [month]. */
+    /** The day whose entries are listed; always a day of [month]. */
     val selectedDate: LocalDate,
     val today: LocalDate,
     /** The days of [month] that have at least one entry. */

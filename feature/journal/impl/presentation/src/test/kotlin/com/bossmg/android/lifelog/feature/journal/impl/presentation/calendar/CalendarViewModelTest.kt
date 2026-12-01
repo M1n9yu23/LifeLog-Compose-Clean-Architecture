@@ -168,12 +168,40 @@ class CalendarViewModelTest {
         }
 
     @Test
-    fun monthChange_keepsSelectedDayAndItsEntries() =
+    fun nextMonth_selectsItsFirstDayAndListsThatDaysEntries() =
+        runTest {
+            val december1 = LocalDate.of(2026, 12, 1)
+            repository.entries.value = listOf(entry("today", today), entry("first", december1))
+            val viewModel = collectedViewModel()
+
+            viewModel.onAction(CalendarAction.OnNextMonthClick)
+
+            assertThat(viewModel.state.value.selectedDate).isEqualTo(december1)
+            assertThat(viewModel.state.value.entries.map { it.id }).containsExactly("first")
+        }
+
+    @Test
+    fun previousMonth_afterPickingADay_dropsThatDaysList() =
+        runTest {
+            val november3 = LocalDate.of(2026, 11, 3)
+            repository.entries.value = listOf(entry("third", november3))
+            val viewModel = collectedViewModel()
+            viewModel.onAction(CalendarAction.OnDateClick(november3))
+
+            viewModel.onAction(CalendarAction.OnPreviousMonthClick)
+
+            assertThat(viewModel.state.value.selectedDate).isEqualTo(LocalDate.of(2026, 10, 1))
+            assertThat(viewModel.state.value.entries).isEmpty()
+        }
+
+    @Test
+    fun monthChange_backToTodaysMonth_selectsToday() =
         runTest {
             repository.entries.value = listOf(entry("today", today))
             val viewModel = collectedViewModel()
 
             viewModel.onAction(CalendarAction.OnNextMonthClick)
+            viewModel.onAction(CalendarAction.OnPreviousMonthClick)
 
             assertThat(viewModel.state.value.selectedDate).isEqualTo(today)
             assertThat(viewModel.state.value.entries.map { it.id }).containsExactly("today")
