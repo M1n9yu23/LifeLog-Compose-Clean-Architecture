@@ -42,6 +42,12 @@ class FakeJournalEntryRepository : JournalEntryRepository {
     /** When set, [search] fails with this error. */
     var searchError: DataError.Local? = null
 
+    /** When set, [save] fails with this error. */
+    var saveError: DataError.Local? = null
+
+    /** When set, [delete] fails with this error. */
+    var deleteError: DataError.Local? = null
+
     /** Every query [search] was called with, in order. */
     val searchQueries = mutableListOf<String>()
 
@@ -66,6 +72,7 @@ class FakeJournalEntryRepository : JournalEntryRepository {
     }
 
     override suspend fun save(draft: JournalEntryDraft): Outcome<String, DataError.Local> {
+        saveError?.let { return Outcome.Failure(it) }
         val id = draft.id ?: "entry-${entries.value.size + 1}"
         val entry = JournalEntry(id, draft.date, draft.title, draft.content, draft.mood, draft.photoUris)
         entries.update { current -> listOf(entry) + current.filterNot { it.id == id } }
@@ -73,6 +80,7 @@ class FakeJournalEntryRepository : JournalEntryRepository {
     }
 
     override suspend fun delete(id: String): EmptyOutcome<DataError.Local> {
+        deleteError?.let { return Outcome.Failure(it) }
         if (entries.value.none { it.id == id }) return Outcome.Failure(DataError.Local.NOT_FOUND)
         entries.update { current -> current.filterNot { it.id == id } }
         return Outcome.Success(Unit)

@@ -36,4 +36,36 @@
     <string name="gallery_empty_title">텅 비었네요…</string>
     <string name="gallery_empty_body">사진을 채워보세요!</string>
     <string name="gallery_cd_photo">기록에 첨부한 사진</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">새 기록</string>
+    <string name="editor_title_edit">기록 수정</string>
+    <string name="editor_title_placeholder">제목</string>
+    <string name="editor_content_placeholder">나만의 소중한 일상을 기록해보세요 :)</string>
+    <string name="editor_cd_back">뒤로</string>
+    <string name="editor_cd_add_photo">사진 추가</string>
+    <string name="editor_cd_take_photo">카메라로 촬영</string>
+    <string name="editor_cd_delete">삭제</string>
+    <string name="editor_cd_save">저장</string>
+    <string name="editor_cd_photo">첨부한 사진</string>
+    <string name="editor_cd_remove_photo">사진 빼기</string>
+    <string name="editor_mood_sheet_title">기분 선택</string>
+    <string name="editor_mood_section_positive">긍정</string>
+    <string name="editor_mood_section_neutral">중립</string>
+    <string name="editor_mood_section_negative">부정</string>
+    <string name="editor_mood_section_memo">기타</string>
+    <string name="editor_date_dialog_title">날짜 선택</string>
+    <string name="editor_confirm">확인</string>
+    <string name="editor_cancel">취소</string>
+    <string name="editor_delete_title">기록을 삭제할까요?</string>
+    <string name="editor_delete_message">삭제한 기록은 되돌릴 수 없어요.</string>
+    <string name="editor_delete_confirm">삭제</string>
+    <string name="editor_message_added">새 기록을 추가했어요</string>
+    <string name="editor_message_edited">기록을 수정했어요</string>
+    <string name="editor_message_deleted">기록을 삭제했어요</string>
+    <string name="editor_camera_permission_title">카메라 권한</string>
+    <string name="editor_camera_rationale_message">사진을 찍어 기록에 붙이려면 카메라 권한이 필요해요.</string>
+    <string name="editor_camera_rationale_confirm">권한 허용</string>
+    <string name="editor_camera_settings_message">카메라 권한이 꺼져 있어요. 설정에서 켜면 사진을 찍어 기록에 붙일 수 있어요.</string>
+    <string name="editor_camera_open_settings">설정 열기</string>
 </resources>

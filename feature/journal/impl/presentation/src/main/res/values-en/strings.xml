@@ -36,4 +36,36 @@
     <string name="gallery_empty_title">Nothing here yet…</string>
     <string name="gallery_empty_body">Add some photos!</string>
     <string name="gallery_cd_photo">Photo attached to an entry</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">New entry</string>
+    <string name="editor_title_edit">Edit entry</string>
+    <string name="editor_title_placeholder">Title</string>
+    <string name="editor_content_placeholder">Write about your day :)</string>
+    <string name="editor_cd_back">Back</string>
+    <string name="editor_cd_add_photo">Add photos</string>
+    <string name="editor_cd_take_photo">Take a photo</string>
+    <string name="editor_cd_delete">Delete</string>
+    <string name="editor_cd_save">Save</string>
+    <string name="editor_cd_photo">Attached photo</string>
+    <string name="editor_cd_remove_photo">Remove photo</string>
+    <string name="editor_mood_sheet_title">Select mood</string>
+    <string name="editor_mood_section_positive">Positive</string>
+    <string name="editor_mood_section_neutral">Neutral</string>
+    <string name="editor_mood_section_negative">Negative</string>
+    <string name="editor_mood_section_memo">Other</string>
+    <string name="editor_date_dialog_title">Select date</string>
+    <string name="editor_confirm">OK</string>
+    <string name="editor_cancel">Cancel</string>
+    <string name="editor_delete_title">Delete this entry?</string>
+    <string name="editor_delete_message">A deleted entry cannot be restored.</string>
+    <string name="editor_delete_confirm">Delete</string>
+    <string name="editor_message_added">Entry added</string>
+    <string name="editor_message_edited">Entry updated</string>
+    <string name="editor_message_deleted">Entry deleted</string>
+    <string name="editor_camera_permission_title">Camera access</string>
+    <string name="editor_camera_rationale_message">Allow camera access to take photos for your entries.</string>
+    <string name="editor_camera_rationale_confirm">Allow</string>
+    <string name="editor_camera_settings_message">Camera access is off. Turn it on in Settings to take photos for your entries.</string>
+    <string name="editor_camera_open_settings">Open settings</string>
 </resources>
