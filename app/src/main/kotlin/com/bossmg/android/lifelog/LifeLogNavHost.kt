@@ -18,6 +18,7 @@ package com.bossmg.android.lifelog
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
 import com.bossmg.android.lifelog.core.presentation.UiText
 import com.bossmg.android.lifelog.feature.journal.api.HomeRoute
@@ -37,6 +38,8 @@ fun LifeLogNavHost(
     onShowMessage: (UiText) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // The OAuth web client Google ID tokens are issued for, generated from google-services.json.
+    val googleServerClientId = stringResource(R.string.default_web_client_id)
     NavHost(
         navController = appState.navController,
         startDestination = HomeRoute,
@@ -51,7 +54,7 @@ fun LifeLogNavHost(
         )
         settingsGraph(
             navController = appState.navController,
-            googleServerClientId = BuildConfig.WEB_CLIENT_ID,
+            googleServerClientId = googleServerClientId,
         )
     }
 }

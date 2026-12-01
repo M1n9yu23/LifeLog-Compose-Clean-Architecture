@@ -1,24 +1,10 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.convention.android.application.compose)
     alias(libs.plugins.convention.hilt)
     alias(libs.plugins.google.services)
 }
 
-// Machine-specific values that are not committed; see local.properties.example.
-val localProperties =
-    Properties().apply {
-        rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
-    }
-
 android {
-    defaultConfig {
-        // The OAuth web client id Google sign-in issues ID tokens for. Without it the app still
-        // builds and runs; only signing in reports a failure.
-        buildConfigField("String", "WEB_CLIENT_ID", "\"${localProperties.getProperty("WEB_CLIENT_ID", "")}\"")
-    }
-
     androidResources {
         generateLocaleConfig = true
         localeFilters += listOf("en", "ko")
