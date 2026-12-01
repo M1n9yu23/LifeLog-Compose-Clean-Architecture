@@ -604,12 +604,14 @@ private fun DateDialog(
                     month = dialog.month,
                     onPreviousMonthClick = { onAction(EditorAction.OnDialogPreviousMonthClick) },
                     onNextMonthClick = { onAction(EditorAction.OnDialogNextMonthClick) },
+                    isNextMonthEnabled = dialog.canShowNextMonth,
                 )
                 MonthCalendarGrid(
                     month = dialog.month,
                     selectedDate = dialog.selectedDate,
                     today = dialog.today,
                     onDateClick = { onAction(EditorAction.OnDialogDateClick(it)) },
+                    lastSelectableDate = dialog.today,
                 )
             }
         },

@@ -414,6 +414,53 @@ class EditorViewModelTest {
         assertThat(viewModel.state.value.dateDialog).isNull()
     }
 
+    @Test
+    fun dialogDateClick_today_selectsIt() {
+        val viewModel = newEntryViewModel()
+        viewModel.onAction(EditorAction.OnDateClick)
+        viewModel.onAction(EditorAction.OnDialogDateClick(today.minusDays(1)))
+
+        viewModel.onAction(EditorAction.OnDialogDateClick(today))
+
+        assertThat(viewModel.state.value.dateDialog?.selectedDate).isEqualTo(today)
+    }
+
+    @Test
+    fun dialogDateClick_afterToday_keepsTheSelectedDay() {
+        val viewModel = newEntryViewModel()
+        viewModel.onAction(EditorAction.OnDateClick)
+        viewModel.onAction(EditorAction.OnDialogDateClick(today.minusDays(2)))
+
+        viewModel.onAction(EditorAction.OnDialogDateClick(today.plusDays(1)))
+        viewModel.onAction(EditorAction.OnDateConfirm)
+
+        assertThat(viewModel.state.value.date).isEqualTo(today.minusDays(2))
+    }
+
+    @Test
+    fun dialogNextMonth_onTodaysMonth_staysAndCannotGoFurther() {
+        val viewModel = newEntryViewModel()
+        viewModel.onAction(EditorAction.OnDateClick)
+
+        viewModel.onAction(EditorAction.OnDialogNextMonthClick)
+
+        val dialog = viewModel.state.value.dateDialog
+        assertThat(dialog?.month).isEqualTo(YearMonth.of(2026, 11))
+        assertThat(dialog?.canShowNextMonth).isEqualTo(false)
+    }
+
+    @Test
+    fun dialogNextMonth_fromAnEarlierMonth_movesUpToTodaysMonth() {
+        val viewModel = newEntryViewModel()
+        viewModel.onAction(EditorAction.OnDateClick)
+        viewModel.onAction(EditorAction.OnDialogPreviousMonthClick)
+        assertThat(viewModel.state.value.dateDialog?.canShowNextMonth).isEqualTo(true)
+
+        viewModel.onAction(EditorAction.OnDialogNextMonthClick)
+
+        assertThat(viewModel.state.value.dateDialog?.month).isEqualTo(YearMonth.of(2026, 11))
+    }
+
     // Photos
 
     @Test

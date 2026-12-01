@@ -64,13 +64,20 @@ private val FirstDayOfWeek = DayOfWeek.SUNDAY
 
 private const val DAYS_PER_WEEK = 7
 
-/** The month's name and year between buttons that move to the previous and next month. */
+/** The Material opacity of disabled content, for days that cannot be picked. */
+private const val DISABLED_DAY_ALPHA = 0.38f
+
+/**
+ * The month's name and year between buttons that move to the previous and next month. The next
+ * button is disabled while [isNextMonthEnabled] is false.
+ */
 @Composable
 internal fun MonthCalendarHeader(
     month: YearMonth,
     onPreviousMonthClick: () -> Unit,
     onNextMonthClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isNextMonthEnabled: Boolean = true,
 ) {
     val locale = LocalLocale.current.platformLocale
     // The platform picks the order and wording of month and year per locale ("2026년 11월", "November 2026").
@@ -95,7 +102,7 @@ internal fun MonthCalendarHeader(
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onBackground,
         )
-        IconButton(onClick = onNextMonthClick) {
+        IconButton(onClick = onNextMonthClick, enabled = isNextMonthEnabled) {
             Icon(
                 imageVector = LifeLogIcons.ChevronRight,
                 contentDescription = stringResource(R.string.calendar_cd_next_month),
@@ -106,7 +113,8 @@ internal fun MonthCalendarHeader(
 
 /**
  * The days of [month] under a row of weekday names. [today] gets a tinted circle, the
- * [selectedDate] a filled one, and every day in [markedDates] a dot underneath.
+ * [selectedDate] a filled one, and every day in [markedDates] a dot underneath. Days after
+ * [lastSelectableDate] are dimmed and cannot be clicked.
  */
 @Composable
 internal fun MonthCalendarGrid(
@@ -116,6 +124,7 @@ internal fun MonthCalendarGrid(
     onDateClick: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
     markedDates: Set<LocalDate> = emptySet(),
+    lastSelectableDate: LocalDate? = null,
 ) {
     val locale = LocalLocale.current.platformLocale
     val weekdayNames =
@@ -153,6 +162,7 @@ internal fun MonthCalendarGrid(
                             isSelected = date == selectedDate,
                             isToday = date == today,
                             isMarked = date in markedDates,
+                            isEnabled = lastSelectableDate == null || !date.isAfter(lastSelectableDate),
                             onClick = { onDateClick(date) },
                             modifier = Modifier.weight(1f),
                         )
@@ -169,6 +179,7 @@ private fun DayCell(
     isSelected: Boolean,
     isToday: Boolean,
     isMarked: Boolean,
+    isEnabled: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -184,13 +195,18 @@ private fun DayCell(
                             isToday -> MaterialTheme.colorScheme.secondaryContainer
                             else -> Color.Transparent
                         },
-                    ).selectable(selected = isSelected, onClick = onClick),
+                    ).selectable(selected = isSelected, enabled = isEnabled, onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = day.toString(),
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onBackground,
+                color =
+                    when {
+                        isSelected -> MaterialTheme.colorScheme.onPrimary
+                        isEnabled -> MaterialTheme.colorScheme.onBackground
+                        else -> MaterialTheme.colorScheme.onBackground.copy(alpha = DISABLED_DAY_ALPHA)
+                    },
             )
         }
         if (isMarked) {

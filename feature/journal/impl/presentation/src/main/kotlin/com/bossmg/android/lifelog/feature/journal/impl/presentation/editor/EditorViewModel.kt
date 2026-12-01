@@ -137,7 +137,7 @@ internal class EditorViewModel @AssistedInject constructor(
             }
 
             is EditorAction.OnDialogDateClick -> {
-                updateDateDialog { it.copy(selectedDate = action.date) }
+                updateDateDialog { if (action.date.isAfter(it.today)) it else it.copy(selectedDate = action.date) }
             }
 
             EditorAction.OnDialogPreviousMonthClick -> {
@@ -145,7 +145,7 @@ internal class EditorViewModel @AssistedInject constructor(
             }
 
             EditorAction.OnDialogNextMonthClick -> {
-                updateDateDialog { it.copy(month = it.month.plusMonths(1)) }
+                updateDateDialog { if (it.canShowNextMonth) it.copy(month = it.month.plusMonths(1)) else it }
             }
 
             EditorAction.OnDateConfirm -> {

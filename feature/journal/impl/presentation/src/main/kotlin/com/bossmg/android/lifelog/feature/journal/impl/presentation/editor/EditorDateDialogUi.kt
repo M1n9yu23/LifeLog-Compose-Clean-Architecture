@@ -19,11 +19,18 @@ import androidx.compose.runtime.Immutable
 import java.time.LocalDate
 import java.time.YearMonth
 
-/** The date dialog while it is open: the month it shows and the day picked so far. */
+/**
+ * The date dialog while it is open: the month it shows and the day picked so far. An entry is
+ * about a day that has happened, so nothing after [today] can be picked.
+ */
 @Immutable
 internal data class EditorDateDialogUi(
     val month: YearMonth,
     /** Applied to the entry only when the user confirms. */
     val selectedDate: LocalDate,
     val today: LocalDate,
-)
+) {
+    /** False on today's month: every later month lies wholly in the future. */
+    val canShowNextMonth: Boolean
+        get() = month < YearMonth.from(today)
+}
